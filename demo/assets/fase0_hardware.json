@@ -1,0 +1,104 @@
+{
+  "datos": {
+    "cpu_modelo": "Intel Core 7 150U",
+    "nucleos_fisicos": 10,
+    "nucleos_logicos": 12,
+    "p_cores": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "e_cores": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "p_fisicos": 2,
+    "e_fisicos": 8,
+    "smt_activo": true,
+    "governors": [
+      "powersave"
+    ],
+    "driver_frecuencia": "intel_pstate",
+    "epp": "balance_power",
+    "turbo": true,
+    "entorno": "bare metal (sin VM ni contenedor)",
+    "entorno_estado": "ok",
+    "isolcpus": [],
+    "nohz_full": null,
+    "constant_tsc": true,
+    "nonstop_tsc": true,
+    "rdtscp": true,
+    "python": "3.14.10"
+  },
+  "checks": [
+    {
+      "nombre": "Entorno",
+      "valor": "bare metal (sin VM ni contenedor)",
+      "estado": "ok",
+      "consejo": null
+    },
+    {
+      "nombre": "CPU",
+      "valor": "Intel Core 7 150U",
+      "estado": "info",
+      "consejo": null
+    },
+    {
+      "nombre": "Núcleos",
+      "valor": "10 físicos / 12 lógicos",
+      "estado": "info",
+      "consejo": null
+    },
+    {
+      "nombre": "CPU híbrida",
+      "valor": "2P (CPUs 0-3) + 8E (CPUs 4-11)",
+      "estado": "aviso",
+      "consejo": "Fase 5: fija la medición a un núcleo P (taskset -c 3); P y E tienen latencias distintas"
+    },
+    {
+      "nombre": "Governor",
+      "valor": "powersave (EPP: balance_power)",
+      "estado": "aviso",
+      "consejo": "Fase 5: pasar a 'performance' (sudo cpupower frequency-set -g performance)"
+    },
+    {
+      "nombre": "Turbo boost",
+      "valor": "activo",
+      "estado": "aviso",
+      "consejo": "Fase 5: desactivarlo mientras medimos (echo 1 | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo)"
+    },
+    {
+      "nombre": "SMT/HT",
+      "valor": "activo",
+      "estado": "aviso",
+      "consejo": "Fase 5: deja libre el hilo hermano del núcleo que usemos"
+    },
+    {
+      "nombre": "isolcpus",
+      "valor": "ninguno",
+      "estado": "info",
+      "consejo": "opcional: isolcpus/nohz_full en GRUB (requiere reiniciar; te preguntaré)"
+    },
+    {
+      "nombre": "TSC",
+      "valor": "constant_tsc + nonstop_tsc",
+      "estado": "ok",
+      "consejo": null
+    },
+    {
+      "nombre": "Python",
+      "valor": "3.14.10",
+      "estado": "ok",
+      "consejo": null
+    }
+  ],
+  "almacenamiento_bytes": 1004158100,
+  "segundos": 0.9
+}

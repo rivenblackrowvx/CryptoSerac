@@ -1,0 +1,34 @@
+{
+  "procesos": 12,
+  "python": "3.14.10",
+  "resultados": [
+    {
+      "bits": 120,
+      "ensayo": 0,
+      "n": "0xc8dbcbf8ed94db935b98d10e9524ff",
+      "p": "0xd1a0dc87fa26c27",
+      "q": "0xf54a4eab02b8f69",
+      "correcto": true,
+      "d_correcta": true,
+      "descifrado": "Q-Day!",
+      "factor": 944082226673511463,
+      "segundos": 269.8497843920004,
+      "iteraciones_totales": 4958060264,
+      "caminatas": 12
+    },
+    {
+      "bits": 128,
+      "ensayo": 0,
+      "n": "0xcf307f927cd2ddccab76c90315186bb5",
+      "p": "0xd81d13bdee15cefd",
+      "q": "0xf56dc62ccdea9919",
+      "correcto": true,
+      "d_correcta": true,
+      "descifrado": "Q-Day!",
+      "factor": 15572624792981196541,
+      "segundos": 757.2295515819997,
+      "iteraciones_totales": 10677017832,
+      "caminatas": 12
+    }
+  ]
+}

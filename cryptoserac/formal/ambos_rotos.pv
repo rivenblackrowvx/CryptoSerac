@@ -1,0 +1,13 @@
+(* CryptoSerac · Fase 7 · 5 · Comprobación de cordura: Shor + ML-KEM roto contra el perfil A.
+   Si ProVerif dijera que aguanta, el modelo estaría mal. Esperado: el secreto CAE. *)
+
+fun shor(G): exponente reduc forall x: exponente; shor(exp(g, x)) = x.
+fun shor_ecdsa(pk_ecdsa): sk_ecdsa reduc forall k: sk_ecdsa; shor_ecdsa(pk_e(k)) = k.
+fun romper_mlkem(kem_pk): kem_sk reduc forall sk: kem_sk; romper_mlkem(kem_pk_de(MLKEM, sk)) = sk.
+
+query attacker(secretoC).
+
+process
+  new skc: sk_ecdsa; new skq: sk_mldsa;
+  out(c, (pk_e(skc), pk_q(skq)));          (* las claves públicas del servidor son públicas *)
+  ( (!Cliente(pk_e(skc), pk_q(skq), FIRMA_HIBRIDA, PA)) | (!Servidor(skc, skq)) )

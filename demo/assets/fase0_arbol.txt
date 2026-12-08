@@ -1,0 +1,33 @@
+cryptoserac/
+├── .github/
+│   └── workflows/        # CI: ruff + pytest
+├── assets/               # logo, banner, paleta
+├── benchmarks/           # F9 · benchmarks
+├── config/
+├── cryptoserac/
+│   ├── classic_attacks/  # F4 · RSA, Shor, ECC, ECB
+│   ├── formal/           # F7 · ProVerif
+│   ├── hybrid/           # F6 · híbrido + agility
+│   ├── investigacion/
+│   ├── math/             # F2 · Z_q, NTT
+│   ├── mlkem/            # F3 · FIPS 203
+│   ├── scanner/          # F8 · CBOM
+│   └── sidechannel/      # F5 · timing (C)
+├── demo/                 # F10 · vídeo
+│   ├── assets/
+│   ├── clips/
+│   └── scenes/
+├── docs/                 # fase_0 … fase_10
+├── research/             # F1 · mi investigación
+│   ├── diagrams/         # esquemas generados
+│   └── notes/            # apuntes por fase
+├── scripts/              # hardware y almacenamiento
+├── tests/                # pytest + hypothesis
+├── web/                  # F9 · dashboard
+│   ├── assets/
+│   └── img/
+├── LICENSE
+├── pyproject.toml
+├── README.md
+├── requirements.txt
+└── run.py                # punto de entrada único

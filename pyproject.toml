@@ -1,0 +1,36 @@
+[project]
+name = "cryptoserac"
+version = "0.1.0"
+description = "CryptoSerac · post-quantum cryptography lab (proyecto educativo, no usar en producción)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+# Ejecutamos siempre desde la raíz: así `import cryptoserac`, `scripts` y `demo` funcionan sin instalar.
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: tests largos (miles de casos); se pueden saltar con -m 'not slow'",
+    "timing: mediciones de tiempo reales; solo en bare metal (se saltan en CI)",
+    "proverif: necesitan el binario de ProVerif instalado",
+    "gcc: necesitan un compilador de C",
+    "laboratorio: levantan servidores TLS/SSH locales sin root (Fase 8); no en CI",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["demo/clips", "demo/assets", "web"]
+
+[tool.ruff.lint]
+# E/W: estilo, F: errores reales (nombres sin definir, imports sin usar),
+# I: orden de imports, B: trampas típicas (bugbear), UP: sintaxis moderna.
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = [
+    "E731",  # a veces una lambda corta se lee mejor
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cryptoserac", "scripts", "demo"]

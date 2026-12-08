@@ -1,0 +1,1169 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:e9ef30d6-14cd-4218-ba9a-ed97c3746323",
+  "metadata": {
+    "timestamp": "2026-12-08T12:02:50+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "CryptoSerac · escáner CBOM",
+          "version": "2"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "Antes: servidor sin revisar",
+      "bom-ref": "objetivo"
+    },
+    "properties": [
+      {
+        "name": "cryptoserac:total",
+        "value": "31"
+      },
+      {
+        "name": "cryptoserac:rojo",
+        "value": "10"
+      },
+      {
+        "name": "cryptoserac:ambar",
+        "value": "13"
+      },
+      {
+        "name": "cryptoserac:verde",
+        "value": "8"
+      },
+      {
+        "name": "cryptoserac:pct_vulnerable",
+        "value": "74.2"
+      },
+      {
+        "name": "cryptoserac:pct_rojo",
+        "value": "32.3"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-000-7b9c9edb4dce",
+      "name": "TLSv1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "TLSv1 está retirado (RFC 8996, 2021)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "desactivar; mínimo TLS 1.2, mejor solo 1.3"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · versión"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-001-2e4d90c13296",
+      "name": "TLSv1.1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "TLSv1.1 está retirado (RFC 8996, 2021)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "desactivar; mínimo TLS 1.2, mejor solo 1.3"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · versión"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-002-757c105cdaf5",
+      "name": "TLSv1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "TLS 1.2 no negocia los grupos híbridos PQC en la práctica"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "dejar TLS 1.3 (con X25519MLKEM768) como principal"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · versión"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-003-e81f09dd71b6",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "X25519: bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "solo dentro de X25519MLKEM768"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · grupo"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "x25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-004-2f32aaf33ffd",
+      "name": "secp256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sustituir por P-384 o híbrido; Chrome 15/03/2027"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · grupo"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "p256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-005-50619efc217d",
+      "name": "DHE-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "DHE-2048: Diffie-Hellman clásico (Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "ofrecer X25519MLKEM768 primero"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · grupo"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-006-62eff10d1195",
+      "name": "ECDHE-RSA-AES256-SHA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "ECDHE-RSA-AES256-SHA: modo CBC con HMAC (Lucky13, POODLE en TLS 1.0)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "solo suites AEAD (GCM o ChaCha20-Poly1305)"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · suite"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-007-062f2a8e8912",
+      "name": "ECDHE-RSA-AES256-GCM-SHA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "ECDHE-RSA-AES256-GCM-SHA384: AEAD de 256 bits"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "usar por defecto"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · suite"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "aes256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-008-1e6fb95692f4",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=laboratorio-antes.cryptoserac.local",
+          "issuerName": "CN=laboratorio-antes.cryptoserac.local",
+          "notValidAfter": "2027-03-08",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "migrar: NIST lo retira tras 2030"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · certificado"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "rsa2048"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-009-dddc12777787",
+      "name": "sha256WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "sha256WithRSAEncryption: hash de la firma correcto"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sin cambios"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · TLS"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "TLS · firma del certificado"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-010-14793044a9e9",
+      "name": "curve25519-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "X25519: bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "solo dentro de X25519MLKEM768"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · kex"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "x25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-011-1fd03fc49476",
+      "name": "ecdh-sha2-nistp256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sustituir por P-384 o híbrido; Chrome 15/03/2027"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · kex"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "p256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-012-1b2a83cefadf",
+      "name": "diffie-hellman-group14-sha1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "diffie-hellman-group14-sha1: DH clásico con SHA-1"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "quitar de KexAlgorithms"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · kex"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-013-92d503c98624",
+      "name": "rsa-sha2-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "rsa-sha2-256: RSA (Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "puente: clave de host Ed25519 o P-384"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · firma de host"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-014-ce56a7f5b1c4",
+      "name": "ssh-rsa",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "ssh-rsa: firma con SHA-1"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "quitar de HostKeyAlgorithms"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · firma de host"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-015-0e989a19df7e",
+      "name": "ecdsa-sha2-nistp256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sustituir por P-384 o híbrido; Chrome 15/03/2027"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · firma de host"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "p256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-016-122c97c3434f",
+      "name": "P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sustituir por P-384 o híbrido; Chrome 15/03/2027"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · clave de host"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "p256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-017-f4db048e3ad9",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "migrar: NIST lo retira tras 2030"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · clave de host"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "rsa2048"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-018-9cf8fdae5dd8",
+      "name": "aes128-ctr",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "AES-128: sin cambios (ataque cuántico: Grover)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "vale hoy; AES-256 para datos de vida larga"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · cifrado"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "aes128"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-019-d602280298e0",
+      "name": "aes256-cbc",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "aes256-cbc: modo CBC (sin autenticar)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "usar AEAD: AES-256-GCM o ChaCha20-Poly1305"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · cifrado"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-020-dc47a0901a39",
+      "name": "chacha20-poly1305@openssh.com",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "chacha20-poly1305@openssh.com: 256 bits, AEAD o CTR"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "usar por defecto"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · cifrado"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "aes256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-021-ee50467bdd46",
+      "name": "hmac-sha1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "hmac-sha1: hash viejo"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "hmac-sha2-512-etm@openssh.com"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · MAC"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-022-ac0ed4582cce",
+      "name": "hmac-sha2-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "hmac-sha2-256: SHA-2 o UMAC-128"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sin cambios"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "laboratorio · SSH"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "SSH · MAC"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-023-a2ccffe261e2",
+      "name": "OpenSSH",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "clave privada OpenSSH: inventariada (contenido no leído)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sin cambios"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/ssh_host_ecdsa_key"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · clave privada"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-024-6fde9fb44361",
+      "name": "P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sustituir por P-384 o híbrido; Chrome 15/03/2027"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/ssh_host_ecdsa_key.pub"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · clave pública"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "p256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-025-189b6704c744",
+      "name": "OpenSSH",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "clave privada OpenSSH: inventariada (contenido no leído)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sin cambios"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/ssh_host_rsa_key"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · clave privada"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-026-1148acda2963",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "migrar: NIST lo retira tras 2030"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/ssh_host_rsa_key.pub"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · clave pública"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "rsa2048"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-027-783b55289f47",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=laboratorio-antes.cryptoserac.local",
+          "issuerName": "CN=laboratorio-antes.cryptoserac.local",
+          "notValidAfter": "2027-03-08",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "ambar"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "migrar: NIST lo retira tras 2030"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/tls_cert.pem"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · certificado"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "rsa2048"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-028-05ac061ada51",
+      "name": "sha256WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "sha256WithRSAEncryption: hash de la firma correcto"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sin cambios"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/tls_cert.pem"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · firma del certificado"
+        },
+        {
+          "name": "cryptoserac:ranking_fase1",
+          "value": "sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-029-65f70d94eeb9",
+      "name": "PKCS#8",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "verde"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "clave privada PKCS#8: inventariada (contenido no leído)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "sin cambios"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/tls_clave.pem"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · clave privada"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-030-09af1fbcc7a2",
+      "name": "644",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "properties": [
+        {
+          "name": "cryptoserac:semaforo",
+          "value": "rojo"
+        },
+        {
+          "name": "cryptoserac:motivo",
+          "value": "clave privada legible por otros usuarios (644)"
+        },
+        {
+          "name": "cryptoserac:recomendacion",
+          "value": "chmod 600 tls_clave.pem"
+        },
+        {
+          "name": "cryptoserac:objetivo",
+          "value": "claves/tls_clave.pem"
+        },
+        {
+          "name": "cryptoserac:categoria",
+          "value": "fichero · permisos"
+        }
+      ]
+    }
+  ]
+}

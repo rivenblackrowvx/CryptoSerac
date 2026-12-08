@@ -1,0 +1,106 @@
+{
+  "modo": "completo",
+  "python": "3.14.10",
+  "verificacion": {
+    "pares": 1000,
+    "ntt_igual_ingenua": 1000,
+    "ntt_igual_kyber_py": 1000,
+    "segundos": 11.774284974999318
+  },
+  "crecimiento": [
+    {
+      "n": 16,
+      "t_ingenua_ms": 0.025478000679868273,
+      "t_ntt_ms": 0.029897000786149874,
+      "mults_ingenua": 256,
+      "mults_ntt": 128
+    },
+    {
+      "n": 32,
+      "t_ingenua_ms": 0.09601400051906239,
+      "t_ntt_ms": 0.06613000005017966,
+      "mults_ingenua": 1024,
+      "mults_ntt": 304
+    },
+    {
+      "n": 64,
+      "t_ingenua_ms": 0.3844359998765867,
+      "t_ntt_ms": 0.14993000149843283,
+      "mults_ingenua": 4096,
+      "mults_ntt": 704
+    },
+    {
+      "n": 128,
+      "t_ingenua_ms": 1.5575239995087031,
+      "t_ntt_ms": 0.33305800025118515,
+      "mults_ingenua": 16384,
+      "mults_ntt": 1600
+    },
+    {
+      "n": 256,
+      "t_ingenua_ms": 6.716103000144358,
+      "t_ntt_ms": 0.7464739992428804,
+      "mults_ingenua": 65536,
+      "mults_ntt": 3584
+    },
+    {
+      "n": 512,
+      "t_ingenua_ms": 30.50728099879052,
+      "t_ntt_ms": 1.8003160002990626,
+      "mults_ingenua": 262144,
+      "mults_ntt": 7936
+    },
+    {
+      "n": 1024,
+      "t_ingenua_ms": 125.56388600023638,
+      "t_ntt_ms": 4.1187840015481925,
+      "mults_ingenua": 1048576,
+      "mults_ntt": 17408
+    },
+    {
+      "n": 2048,
+      "t_ingenua_ms": 507.49987400013197,
+      "t_ntt_ms": 9.06201700126985,
+      "mults_ingenua": 4194304,
+      "mults_ntt": 37888
+    }
+  ],
+  "mlkem": {
+    "n": 256,
+    "q": 3329,
+    "t_ingenua_ms": 5.662833998940187,
+    "t_mul_ntt_ms": 0.632802999462001,
+    "t_ntt_ms": 0.18979100059368648,
+    "t_ntt_inv_ms": 0.1900569986901246,
+    "t_multiply_ntts_ms": 0.0518039996677544,
+    "mults_ingenua": 65536,
+    "mults_ntt": 3584,
+    "aceleracion": 8.948810299184165
+  },
+  "duracion_benchmark_s": 4.610732200000712,
+  "q_generico": 12289,
+  "lwe": {
+    "q": 97,
+    "s": [
+      3,
+      1,
+      4
+    ],
+    "e": [
+      -2,
+      -1,
+      -2
+    ],
+    "gauss_sin_ruido": [
+      3,
+      1,
+      4
+    ],
+    "gauss_con_ruido": [
+      84,
+      96,
+      45
+    ],
+    "ok": true
+  }
+}

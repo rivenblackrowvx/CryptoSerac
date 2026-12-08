@@ -1,0 +1,34 @@
+{
+  "fuentes": 26,
+  "leidas": 18,
+  "por_fiabilidad": {
+    "oficial": 8,
+    "experto": 6,
+    "prensa": 11,
+    "rumor": 1
+  },
+  "eventos": 17,
+  "por_estado": {
+    "interpretacion": 2,
+    "rumor": 2,
+    "hecho": 13
+  },
+  "ranking": {
+    "aes128": "ambar",
+    "aes256": "verde",
+    "sha256": "verde",
+    "rsa2048": "ambar",
+    "rsa3072": "ambar",
+    "p256": "rojo",
+    "x25519": "ambar",
+    "p384": "ambar",
+    "mlkem768": "verde",
+    "mlkem1024": "verde",
+    "mldsa65": "verde",
+    "slhdsa": "verde",
+    "hqc": "verde"
+  },
+  "diagramas": 19,
+  "fallos": [],
+  "consulta": "2026-12-07"
+}

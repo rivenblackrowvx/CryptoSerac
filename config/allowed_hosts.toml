@@ -1,0 +1,35 @@
+# CryptoSerac · LISTA BLANCA del escáner de inventario criptográfico (Fase 8)
+#
+# El escáner SOLO toca lo que aparece aquí: mis máquinas. Cualquier otro host, puerto o tipo se rechaza
+# ANTES de abrir un socket (cryptoserac/scanner/listablanca.py). Escanear sistemas ajenos sin permiso
+# es ilegal (en España, art. 197 bis del Código Penal) además de mala educación.
+#
+# Los dos primeros objetivos son mi LABORATORIO: servidores que el propio proyecto levanta en 127.0.0.1,
+# sin root, con una configuración "antes" (sin endurecer) y otra "después" (endurecida).
+
+[[objetivo]]
+nombre = "laboratorio · TLS"
+host = "127.0.0.1"
+puerto = 18443
+tipo = "tls"
+laboratorio = true
+
+[[objetivo]]
+nombre = "laboratorio · SSH"
+host = "127.0.0.1"
+puerto = 22299
+tipo = "ssh"
+laboratorio = true
+
+# Mi servidor casero (honeypot/SIEM). Descomenta y pon su IP o nombre (LAN, Tailscale...):
+# [[objetivo]]
+# nombre = "servidor casero · SSH"
+# host = "192.168.1.50"
+# puerto = 22
+# tipo = "ssh"
+
+[ficheros]
+# Carpetas o ficheros con certificados y claves que quiero inventariar (no se recorren subcarpetas).
+# De las claves privadas solo se mira el TIPO (cabecera) y los PERMISOS: nunca se lee ni se copia su contenido.
+rutas = ["demo/tmp/laboratorio/claves"]
+# rutas = ["~/.ssh", "/etc/pki/tls/certs"]

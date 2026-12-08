@@ -1,0 +1,12 @@
+(* CryptoSerac · Fase 7 · 9 · Versión ROTA: el cliente no comprueba ninguna firma. El atacante no rompe nada.
+   Esperado: hombre en medio; secreto y autenticación CAEN. *)
+
+
+
+query attacker(secretoC).
+query ch: bitstring, sh: bitstring; inj-event(ClienteAcepta(ch, sh)) ==> inj-event(ServidorEnvia(ch, sh)).
+
+process
+  new skc: sk_ecdsa; new skq: sk_mldsa;
+  out(c, (pk_e(skc), pk_q(skq)));          (* las claves públicas del servidor son públicas *)
+  ( (!Cliente(pk_e(skc), pk_q(skq), SIN_FIRMA, PA)) | (!Servidor(skc, skq)) )

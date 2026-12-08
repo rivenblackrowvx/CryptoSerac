@@ -1,0 +1,235 @@
+{
+  "filas": [
+    {
+      "algoritmo": "ML-KEM-512 (nuestro)",
+      "familia": "ML-KEM · Python (CryptoSerac)",
+      "lenguaje": "Python",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 1.9367570002941648,
+        "Encaps / cifrar": 2.602849999675527,
+        "Decaps / descifrar": 3.205028500815388
+      },
+      "tamanos": {
+        "publica": 800,
+        "privada": 1632,
+        "mensaje": 768
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-768 (nuestro)",
+      "familia": "ML-KEM · Python (CryptoSerac)",
+      "lenguaje": "Python",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 2.9088570008752868,
+        "Encaps / cifrar": 3.7897080001130234,
+        "Decaps / descifrar": 4.577616000460694
+      },
+      "tamanos": {
+        "publica": 1184,
+        "privada": 2400,
+        "mensaje": 1088
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-1024 (nuestro)",
+      "familia": "ML-KEM · Python (CryptoSerac)",
+      "lenguaje": "Python",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 4.215094999381108,
+        "Encaps / cifrar": 5.438830001367023,
+        "Decaps / descifrar": 6.223108501217212
+      },
+      "tamanos": {
+        "publica": 1568,
+        "privada": 3168,
+        "mensaje": 1568
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-512 (kyber-py)",
+      "familia": "ML-KEM · Python (kyber-py)",
+      "lenguaje": "Python",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 1.259088499864447,
+        "Encaps / cifrar": 1.8756075005512685,
+        "Decaps / descifrar": 2.6589040007820586
+      },
+      "tamanos": {
+        "publica": 800,
+        "privada": 1632,
+        "mensaje": 768
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-768 (kyber-py)",
+      "familia": "ML-KEM · Python (kyber-py)",
+      "lenguaje": "Python",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 2.139910999176209,
+        "Encaps / cifrar": 2.9140344995539635,
+        "Decaps / descifrar": 3.9587504979863297
+      },
+      "tamanos": {
+        "publica": 1184,
+        "privada": 2400,
+        "mensaje": 1088
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-1024 (kyber-py)",
+      "familia": "ML-KEM · Python (kyber-py)",
+      "lenguaje": "Python",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 3.2268375016428763,
+        "Encaps / cifrar": 4.105199501282186,
+        "Decaps / descifrar": 5.373914998926921
+      },
+      "tamanos": {
+        "publica": 1568,
+        "privada": 3168,
+        "mensaje": 1568
+      }
+    },
+    {
+      "algoritmo": "RSA-2048",
+      "familia": "RSA-OAEP · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": false,
+      "tiempos": {
+        "KeyGen": 22.971084999880986,
+        "Encaps / cifrar": 0.026244500986649655,
+        "Decaps / descifrar": 0.5023664998589084
+      },
+      "tamanos": {
+        "publica": 294,
+        "privada": 1217,
+        "mensaje": 256
+      }
+    },
+    {
+      "algoritmo": "RSA-3072",
+      "familia": "RSA-OAEP · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": false,
+      "tiempos": {
+        "KeyGen": 166.36177899999893,
+        "Encaps / cifrar": 0.04481900032260455,
+        "Decaps / descifrar": 1.5468545007024659
+      },
+      "tamanos": {
+        "publica": 422,
+        "privada": 1794,
+        "mensaje": 384
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-768 (OpenSSL)",
+      "familia": "ML-KEM · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 0.0743234977562679,
+        "Encaps / cifrar": 0.01784899905032944,
+        "Decaps / descifrar": 0.027008998586097732
+      },
+      "tamanos": {
+        "publica": 1184,
+        "privada": 64,
+        "mensaje": 1088
+      }
+    },
+    {
+      "algoritmo": "ML-KEM-1024 (OpenSSL)",
+      "familia": "ML-KEM · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 0.1043779993779026,
+        "Encaps / cifrar": 0.023522999981651083,
+        "Decaps / descifrar": 0.03564899816410616
+      },
+      "tamanos": {
+        "publica": 1568,
+        "privada": 64,
+        "mensaje": 1568
+      }
+    },
+    {
+      "algoritmo": "X25519",
+      "familia": "X25519 · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": false,
+      "tiempos": {
+        "KeyGen": 0.026507499569561332,
+        "Encaps / cifrar": 0.05589450120169204,
+        "Decaps / descifrar": 0.028179500077385455
+      },
+      "tamanos": {
+        "publica": 32,
+        "privada": 32,
+        "mensaje": 32
+      }
+    },
+    {
+      "algoritmo": "P-384",
+      "familia": "ECDH P-384 · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": false,
+      "tiempos": {
+        "KeyGen": 0.09958000009646639,
+        "Encaps / cifrar": 0.33446350062149577,
+        "Decaps / descifrar": 0.21620499865093734
+      },
+      "tamanos": {
+        "publica": 97,
+        "privada": 48,
+        "mensaje": 97
+      }
+    },
+    {
+      "algoritmo": "X25519MLKEM768",
+      "familia": "híbrido · OpenSSL (C)",
+      "lenguaje": "C (OpenSSL)",
+      "cuantico": true,
+      "tiempos": {
+        "KeyGen": 0.10089149873238057,
+        "Encaps / cifrar": 0.07368349906755611,
+        "Decaps / descifrar": 0.05643149961542804
+      },
+      "tamanos": {
+        "publica": 1216,
+        "privada": 2432,
+        "mensaje": 1120
+      }
+    }
+  ],
+  "python": "3.14.10",
+  "openssl": "OpenSSL 4.0.3 29 Sep 2026",
+  "estado_cpu": {
+    "governors": [
+      "powersave"
+    ],
+    "epp": [
+      "balance_performance"
+    ],
+    "no_turbo": "0",
+    "driver": "intel_pstate"
+  },
+  "repeticiones": 30,
+  "operaciones": [
+    "KeyGen",
+    "Encaps / cifrar",
+    "Decaps / descifrar"
+  ],
+  "interoperabilidad": {
+    "casos": 10,
+    "nuestro_a_openssl": 10,
+    "openssl_a_nuestro": 10
+  }
+}

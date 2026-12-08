@@ -1,0 +1,27 @@
+# CryptoSerac · perfil criptográfico del protocolo (Fase 6, crypto-agility)
+#
+# Para cambiar de algoritmo se cambia SOLO la línea "activo". El código del protocolo no se toca:
+# pide "un KEM clásico y uno post-cuántico" por nombre y la lista de abajo dice cuáles.
+# Cada sesión lleva el perfil dentro del handshake firmado → un atacante no puede rebajarlo (downgrade).
+
+activo = "A"
+
+[perfiles.clasico]
+nombre = "Solo clásico: X25519"
+kems = ["X25519"]
+nota = "Como TLS hasta 2024. Shor lo rompe."
+
+[perfiles.A]
+nombre = "X25519 + ML-KEM-768"
+kems = ["X25519", "ML-KEM-768"]
+nota = "El híbrido que ya usan Chrome, Cloudflare o Signal (en TLS: X25519MLKEM768)."
+
+[perfiles.B]
+nombre = "P-384 + ML-KEM-1024"
+kems = ["P-384", "ML-KEM-1024"]
+nota = "Más margen: ML-KEM-1024 es nivel 5, el tamaño que pide CNSA 2.0 (NSA)."
+
+[perfiles.C]
+nombre = "P-384 + HQC-192"
+kems = ["P-384", "HQC-192"]
+nota = "Plan B si cayera ML-KEM: HQC se basa en códigos, no en retículos. Necesita liboqs."

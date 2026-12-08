@@ -1,0 +1,39 @@
+# Entorno y cachés
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+
+# Artefactos de compilación (Fase 4: la víctima en C se compila en local)
+*.so
+*.o
+build/
+
+# Datos temporales de medición (los resultados finales van comprimidos en .npz)
+*.tmp
+*.npy
+cryptoserac/sidechannel/datos_tmp/
+
+# Capturas de tráfico de la demo HNDL (se regeneran)
+*.pcapng
+
+# Salidas de ProVerif
+*.pv.out
+
+# Vídeos intermedios (los clips finales sí se versionan: pesan ~1 MB cada uno)
+demo/tmp/
+
+# Notas de trabajo locales (registro de fases, borradores): no se publican
+notas/
+
+# Varios
+.DS_Store
+*.swp
+.env
+scripts/.estado_cpu_antes.json
+
+# Herramientas compiladas en local (Fase 6: ProVerif)
+herramientas/

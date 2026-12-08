@@ -1,0 +1,3 @@
+# Herramientas fuera del repo que cuentan en el presupuesto de 20 GB
+# (Fase 7: el compilador de OCaml instalado en el sistema para compilar ProVerif)
+/usr/lib64/ocaml

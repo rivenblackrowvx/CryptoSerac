@@ -1,0 +1,57 @@
+{
+  "modo": "completo",
+  "segundos": 274.38338994699734,
+  "todo_ok": true,
+  "checks": [
+    {
+      "nombre": "Tests (pytest)",
+      "ok": true,
+      "detalle": "710 passed in 188.41s (0:03:08)"
+    },
+    {
+      "nombre": "Lint (ruff)",
+      "ok": true,
+      "detalle": "All checks passed!"
+    },
+    {
+      "nombre": "Almacenamiento",
+      "ok": true,
+      "detalle": "0,91 GB de 20 GB (límite de seguridad: 18 GB)"
+    },
+    {
+      "nombre": "Sin secretos ni datos personales",
+      "ok": true,
+      "detalle": "297 ficheros revisados (44,2 MB)"
+    },
+    {
+      "nombre": ".gitignore protege lo local",
+      "ok": true,
+      "detalle": "entorno, .env, herramientas y estado de la CPU fuera"
+    },
+    {
+      "nombre": "Licencia MIT",
+      "ok": true,
+      "detalle": "© 2026 rivenblackrowvx"
+    },
+    {
+      "nombre": "README con advertencias",
+      "ok": true,
+      "detalle": "aviso educativo + metáfora del serac"
+    },
+    {
+      "nombre": "Documentación (fases + guías)",
+      "ok": true,
+      "detalle": "docs (estilo v2 o plantilla v1) · conceptos · linkedin"
+    },
+    {
+      "nombre": "Vídeos",
+      "ok": true,
+      "detalle": "11 clips · final_demo.mp4 112,2 s · GIF · miniatura"
+    },
+    {
+      "nombre": "Dashboard estático",
+      "ok": true,
+      "detalle": "web/index.html listo para GitHub Pages"
+    }
+  ]
+}

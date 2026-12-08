@@ -1,0 +1,126 @@
+(* =========================================================================
+   CryptoSerac · Fase 7 · Biblioteca común del modelo ProVerif (handshake v2)
+   -------------------------------------------------------------------------
+   Modelo SIMBÓLICO (Dolev-Yao): las primitivas son "cajas negras perfectas".
+   El atacante controla la red (lee, borra, reordena, inventa mensajes), pero
+   solo "rompe" una primitiva si el escenario le da una función para hacerlo.
+   Reproduce cryptoserac/hybrid/protocolo.py (Fase 6):
+     ClientHello = (perfil, aleatorio, g^x, pk_KEM)
+     ServerHello = (aleatorio, g^y, ct_KEM) + firma ECDSA + firma ML-DSA del transcript
+     clave       = HKDF(ss_clásico, ss_PQC, transcript)
+   ========================================================================= *)
+
+type exponente.     (* clave privada de la curva (X25519 / P-384) *)
+type G.             (* clave pública de la curva = g^x *)
+type familia.       (* familia del KEM post-cuántico: ML-KEM o HQC *)
+type kem_sk.
+type kem_pk.
+type kem_ct.
+type kem_ss.
+type nonce.
+type clave.
+type sk_ecdsa.
+type pk_ecdsa.
+type sk_mldsa.
+type pk_mldsa.
+
+(* Canal público: internet. Todo lo que pasa por aquí lo ve el atacante. *)
+free c: channel.
+
+(* ---- Curva elíptica como Diffie-Hellman: (g^x)^y = (g^y)^x ---- *)
+const g: G [data].
+fun exp(G, exponente): G.
+equation forall x: exponente, y: exponente; exp(exp(g, x), y) = exp(exp(g, y), x).
+
+(* ---- KEM post-cuántico abstracto, con su familia (ML-KEM o HQC) ---- *)
+const MLKEM, HQC: familia.
+fun kem_pk_de(familia, kem_sk): kem_pk.
+fun kem_ct_de(familia, kem_pk, nonce): kem_ct.
+fun kem_ss_de(familia, kem_pk, nonce): kem_ss.
+fun kem_decaps(familia, kem_sk, kem_ct): kem_ss
+  reduc forall f: familia, sk: kem_sk, r: nonce;
+    kem_decaps(f, sk, kem_ct_de(f, kem_pk_de(f, sk), r)) = kem_ss_de(f, kem_pk_de(f, sk), r).
+
+(* ---- Perfiles (config/crypto_profile.toml). El perfil viaja DENTRO del ClientHello firmado ---- *)
+const PCLASICO, PA, PC: bitstring.
+reduc familia_de(PA) = MLKEM; familia_de(PC) = HQC.
+
+(* ---- Firma híbrida: ECDSA P-384 + ML-DSA-65 ---- *)
+fun pk_e(sk_ecdsa): pk_ecdsa.
+fun firmar_e(bitstring, sk_ecdsa): bitstring.
+fun verificar_e(bitstring, bitstring, pk_ecdsa): bool
+  reduc forall m: bitstring, k: sk_ecdsa; verificar_e(firmar_e(m, k), m, pk_e(k)) = true.
+fun pk_q(sk_mldsa): pk_mldsa.
+fun firmar_q(bitstring, sk_mldsa): bitstring.
+fun verificar_q(bitstring, bitstring, pk_mldsa): bool
+  reduc forall m: bitstring, k: sk_mldsa; verificar_q(firmar_q(m, k), m, pk_q(k)) = true.
+
+(* Qué comprueba el cliente: las dos firmas (lo bueno), solo ECDSA o nada (versiones rotas) *)
+const FIRMA_HIBRIDA, SOLO_ECDSA, SIN_FIRMA: bitstring.
+
+(* ---- HKDF: función de un solo sentido ---- *)
+fun hkdf(G, kem_ss, bitstring): clave.
+fun hkdf_clasico(G, bitstring): clave.
+
+(* ---- AES-GCM ---- *)
+fun cifrar(bitstring, clave): bitstring.
+fun descifrar(bitstring, clave): bitstring
+  reduc forall m: bitstring, k: clave; descifrar(cifrar(m, k), k) = m.
+
+(* ---- Lo que queremos proteger y los "hitos" para la autenticación ---- *)
+free secretoC: bitstring [private].        (* lo que el cliente manda cifrado con la clave de sesión *)
+event ServidorEnvia(bitstring, bitstring).  (* el servidor de verdad mandó este (ClientHello, ServerHello) *)
+event ClienteAcepta(bitstring, bitstring).  (* el cliente aceptó este (ClientHello, ServerHello) *)
+
+(* =========================================================================
+   Procesos (todas las claves de sesión son EFÍMERAS: new)
+   ========================================================================= *)
+
+let ClienteTermina(ch: bitstring, sh: bitstring, k: clave) =
+  event ClienteAcepta(ch, sh);
+  out(c, cifrar(secretoC, k)).
+
+(* Cliente híbrido: perfil A (ML-KEM) o C (HQC), con la política de firma `pol` *)
+let Cliente(pkc: pk_ecdsa, pkq: pk_mldsa, pol: bitstring, p: bitstring) =
+  new x: exponente; new skK: kem_sk; new rc: nonce;
+  let f = familia_de(p) in
+  let ch = (p, rc, exp(g, x), kem_pk_de(f, skK)) in
+  out(c, ch);
+  in(c, (rs: nonce, gy: G, ct: kem_ct, s1: bitstring, s2: bitstring));
+  let sh = (rs, gy, ct) in
+  let k = hkdf(exp(gy, x), kem_decaps(f, skK, ct), (ch, sh)) in
+  if pol = SIN_FIRMA then ClienteTermina(ch, sh, k)
+  else if verificar_e(s1, (ch, sh), pkc) = true then
+    (if pol = SOLO_ECDSA then ClienteTermina(ch, sh, k)
+     else if verificar_q(s2, (ch, sh), pkq) = true then ClienteTermina(ch, sh, k)).
+
+(* Cliente solo clásico (perfil "clasico"), con firma híbrida *)
+let ClienteClasico(pkc: pk_ecdsa, pkq: pk_mldsa) =
+  new x: exponente; new rc: nonce;
+  let ch = (PCLASICO, rc, exp(g, x)) in
+  out(c, ch);
+  in(c, (rs: nonce, gy: G, s1: bitstring, s2: bitstring));
+  let sh = (rs, gy) in
+  if verificar_e(s1, (ch, sh), pkc) = true then
+  if verificar_q(s2, (ch, sh), pkq) = true then
+  ClienteTermina(ch, sh, hkdf_clasico(exp(gy, x), (ch, sh))).
+
+(* Servidor híbrido: acepta A y C y firma SIEMPRE el transcript con las dos claves *)
+let Servidor(skc: sk_ecdsa, skq: sk_mldsa) =
+  in(c, (p: bitstring, rc: nonce, gx: G, pkK: kem_pk));
+  let f = familia_de(p) in
+  new y: exponente; new rs: nonce; new r: nonce;
+  let ch = (p, rc, gx, pkK) in
+  let sh = (rs, exp(g, y), kem_ct_de(f, pkK, r)) in
+  event ServidorEnvia(ch, sh);
+  out(c, (rs, exp(g, y), kem_ct_de(f, pkK, r), firmar_e((ch, sh), skc), firmar_q((ch, sh), skq))).
+
+(* Servidor que también acepta el perfil clásico (para el escenario de downgrade) *)
+let ServidorClasico(skc: sk_ecdsa, skq: sk_mldsa) =
+  in(c, (p: bitstring, rc: nonce, gx: G));
+  if p = PCLASICO then
+  new y: exponente; new rs: nonce;
+  let ch = (p, rc, gx) in
+  let sh = (rs, exp(g, y)) in
+  event ServidorEnvia(ch, sh);
+  out(c, (rs, exp(g, y), firmar_e((ch, sh), skc), firmar_q((ch, sh), skq))).

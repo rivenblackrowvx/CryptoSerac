@@ -1,0 +1,438 @@
+{
+  "modo": "completo",
+  "python": "3.14.10",
+  "liboqs": "0.16.0",
+  "config": {
+    "ruta": "config/crypto_profile.toml",
+    "activo": "A"
+  },
+  "perfiles": {
+    "clasico": {
+      "nombre": "Solo clásico: X25519",
+      "kems": [
+        "X25519"
+      ],
+      "nota": "Como TLS hasta 2024. Shor lo rompe.",
+      "disponible": true,
+      "familias": [
+        "curvas elípticas"
+      ],
+      "tamanos": {
+        "X25519": {
+          "pk": 32,
+          "ct": 32,
+          "ss": 32
+        }
+      }
+    },
+    "A": {
+      "nombre": "X25519 + ML-KEM-768",
+      "kems": [
+        "X25519",
+        "ML-KEM-768"
+      ],
+      "nota": "El híbrido que ya usan Chrome, Cloudflare o Signal (en TLS: X25519MLKEM768).",
+      "disponible": true,
+      "familias": [
+        "curvas elípticas",
+        "retículos"
+      ],
+      "tamanos": {
+        "X25519": {
+          "pk": 32,
+          "ct": 32,
+          "ss": 32
+        },
+        "ML-KEM-768": {
+          "pk": 1184,
+          "ct": 1088,
+          "ss": 32
+        }
+      }
+    },
+    "B": {
+      "nombre": "P-384 + ML-KEM-1024",
+      "kems": [
+        "P-384",
+        "ML-KEM-1024"
+      ],
+      "nota": "Más margen: ML-KEM-1024 es nivel 5, el tamaño que pide CNSA 2.0 (NSA).",
+      "disponible": true,
+      "familias": [
+        "curvas elípticas",
+        "retículos"
+      ],
+      "tamanos": {
+        "P-384": {
+          "pk": 97,
+          "ct": 97,
+          "ss": 48
+        },
+        "ML-KEM-1024": {
+          "pk": 1568,
+          "ct": 1568,
+          "ss": 32
+        }
+      }
+    },
+    "C": {
+      "nombre": "P-384 + HQC-192",
+      "kems": [
+        "P-384",
+        "HQC-192"
+      ],
+      "nota": "Plan B si cayera ML-KEM: HQC se basa en códigos, no en retículos. Necesita liboqs.",
+      "disponible": true,
+      "familias": [
+        "curvas elípticas",
+        "códigos"
+      ],
+      "tamanos": {
+        "P-384": {
+          "pk": 97,
+          "ct": 97,
+          "ss": 48
+        },
+        "HQC-192": {
+          "pk": 4514,
+          "ct": 8978,
+          "ss": 32
+        }
+      }
+    }
+  },
+  "sesiones": {
+    "clasico": {
+      "conversacion": [
+        [
+          "Hola, ¿me pasas la contraseña del servidor de backups?",
+          "Claro: Hielo-Serac-2026!"
+        ],
+        [
+          "¿Y el código de la caja fuerte de la oficina?",
+          "4815-1623. Bórralo después de leerlo."
+        ],
+        [
+          "Hecho. ¡Gracias!",
+          "De nada. ¡Hasta el lunes!"
+        ]
+      ],
+      "bytes_grabados": 3926,
+      "bytes_handshake": 3591,
+      "bytes_ch": 84,
+      "bytes_sh": 3497,
+      "t_handshake": 0.05496021200087853,
+      "captura": "fase6_captura_clasico.jsonl",
+      "primer_registro": "52bd68b253f705963f0fe60fd8cca358f40ffd77e32e7f528fa35e240e6d5295658f2da4fd804c7b5569b3b68b14ed34c88f6c8b832792d2091af79f60c9ee3c2247b22bd45d7311",
+      "trozos": 8
+    },
+    "A": {
+      "conversacion": [
+        [
+          "Hola, ¿me pasas la contraseña del servidor de backups?",
+          "Claro: Hielo-Serac-2026!"
+        ],
+        [
+          "¿Y el código de la caja fuerte de la oficina?",
+          "4815-1623. Bórralo después de leerlo."
+        ],
+        [
+          "Hecho. ¡Gracias!",
+          "De nada. ¡Hasta el lunes!"
+        ]
+      ],
+      "bytes_grabados": 6200,
+      "bytes_handshake": 5865,
+      "bytes_ch": 1266,
+      "bytes_sh": 4589,
+      "t_handshake": 0.05503433400008362,
+      "captura": "fase6_captura_A.jsonl",
+      "primer_registro": "7ac333f25830f00e0b45fad586b49be02868867715192f1dcf6ff7f59a6fdfcb6f7ae0b74abf19f7979b8bd5f8594aac6562bf262193febedb5b106051224feb82c8fba480a68ff2",
+      "trozos": 8
+    },
+    "B": {
+      "conversacion": [
+        [
+          "Hola, ¿me pasas la contraseña del servidor de backups?",
+          "Claro: Hielo-Serac-2026!"
+        ],
+        [
+          "¿Y el código de la caja fuerte de la oficina?",
+          "4815-1623. Bórralo después de leerlo."
+        ],
+        [
+          "Hecho. ¡Gracias!",
+          "De nada. ¡Hasta el lunes!"
+        ]
+      ],
+      "bytes_grabados": 7192,
+      "bytes_handshake": 6857,
+      "bytes_ch": 1715,
+      "bytes_sh": 5132,
+      "t_handshake": 0.09192778100077703,
+      "captura": "fase6_captura_B.jsonl",
+      "primer_registro": "1d19cf0a15d4f2d14b2b22b2fe6d37f130a9f1f072bf4f56183a51bb82eb249177d153f04531bd159fdcb37fdffe67bab44b02c9a83ba731bff0b8e1656dc037223ef0bbafb636b3",
+      "trozos": 8
+    },
+    "C": {
+      "conversacion": [
+        [
+          "Hola, ¿me pasas la contraseña del servidor de backups?",
+          "Claro: Hielo-Serac-2026!"
+        ],
+        [
+          "¿Y el código de la caja fuerte de la oficina?",
+          "4815-1623. Bórralo después de leerlo."
+        ],
+        [
+          "Hecho. ¡Gracias!",
+          "De nada. ¡Hasta el lunes!"
+        ]
+      ],
+      "bytes_grabados": 17549,
+      "bytes_handshake": 17214,
+      "bytes_ch": 4661,
+      "bytes_sh": 12543,
+      "t_handshake": 0.07022871499975736,
+      "captura": "fase6_captura_C.jsonl",
+      "primer_registro": "35228f978421dba70d42756f2605dbf413201e6524deac4a34585561b06017da024a95600667f8dbeecdef54c89fdf243c8ab523f76494f3b1b01630d129e4f3cb69a44976bf16d1",
+      "trozos": 8
+    }
+  },
+  "escenarios": {
+    "qday": {
+      "titulo": "Q-Day: Shor rompe las curvas elípticas",
+      "rotos": [
+        "P-384",
+        "X25519"
+      ],
+      "resultados": {
+        "clasico": {
+          "perfil": "clasico",
+          "pasos": [
+            "Handshake leído de la captura: 3.581 bytes, perfil Solo clásico: X25519",
+            "roto: X25519, ya tiene su secreto",
+            "AES-256-GCM: 6 mensajes descifrados"
+          ],
+          "rotos": [
+            "X25519"
+          ],
+          "consultas": 1,
+          "exito": true,
+          "cliente": [
+            "Hola, ¿me pasas la contraseña del servidor de backups?",
+            "¿Y el código de la caja fuerte de la oficina?",
+            "Hecho. ¡Gracias!"
+          ],
+          "servidor": [
+            "Claro: Hielo-Serac-2026!",
+            "4815-1623. Bórralo después de leerlo.",
+            "De nada. ¡Hasta el lunes!"
+          ],
+          "segundos": 0.0002959039993584156
+        },
+        "A": {
+          "perfil": "A",
+          "pasos": [
+            "Handshake leído de la captura: 5.855 bytes, perfil X25519 + ML-KEM-768",
+            "roto: X25519, ya tiene su secreto",
+            "en pie: ML-KEM-768: Shor no sirve contra retículos (Module-LWE) y su clave nunca viajó por la red",
+            "AES-256-GCM rechaza el primer mensaje (InvalidTag): le falta un secreto"
+          ],
+          "rotos": [
+            "X25519"
+          ],
+          "consultas": 1,
+          "exito": false,
+          "cliente": [],
+          "servidor": [],
+          "segundos": 0.0001927939993038308
+        },
+        "B": {
+          "perfil": "B",
+          "pasos": [
+            "Handshake leído de la captura: 6.847 bytes, perfil P-384 + ML-KEM-1024",
+            "roto: P-384, ya tiene su secreto",
+            "en pie: ML-KEM-1024: Shor no sirve contra retículos (Module-LWE) y su clave nunca viajó por la red",
+            "AES-256-GCM rechaza el primer mensaje (InvalidTag): le falta un secreto"
+          ],
+          "rotos": [
+            "P-384"
+          ],
+          "consultas": 1,
+          "exito": false,
+          "cliente": [],
+          "servidor": [],
+          "segundos": 0.0006887529998493847
+        },
+        "C": {
+          "perfil": "C",
+          "pasos": [
+            "Handshake leído de la captura: 17.204 bytes, perfil P-384 + HQC-192",
+            "roto: P-384, ya tiene su secreto",
+            "en pie: HQC-192: se basa en códigos correctores, no en retículos; aquí nadie lo ha roto",
+            "AES-256-GCM rechaza el primer mensaje (InvalidTag): le falta un secreto"
+          ],
+          "rotos": [
+            "P-384"
+          ],
+          "consultas": 1,
+          "exito": false,
+          "cliente": [],
+          "servidor": [],
+          "segundos": 0.001002359000267461
+        }
+      }
+    },
+    "cae_mlkem": {
+      "titulo": "Q-Day y además cae ML-KEM (supuesto)",
+      "rotos": [
+        "P-384",
+        "X25519",
+        "ML-KEM-1024",
+        "ML-KEM-768"
+      ],
+      "resultados": {
+        "clasico": {
+          "perfil": "clasico",
+          "pasos": [
+            "Handshake leído de la captura: 3.581 bytes, perfil Solo clásico: X25519",
+            "roto: X25519, ya tiene su secreto",
+            "AES-256-GCM: 6 mensajes descifrados"
+          ],
+          "rotos": [
+            "X25519"
+          ],
+          "consultas": 1,
+          "exito": true,
+          "cliente": [
+            "Hola, ¿me pasas la contraseña del servidor de backups?",
+            "¿Y el código de la caja fuerte de la oficina?",
+            "Hecho. ¡Gracias!"
+          ],
+          "servidor": [
+            "Claro: Hielo-Serac-2026!",
+            "4815-1623. Bórralo después de leerlo.",
+            "De nada. ¡Hasta el lunes!"
+          ],
+          "segundos": 0.00017496699911134783
+        },
+        "A": {
+          "perfil": "A",
+          "pasos": [
+            "Handshake leído de la captura: 5.855 bytes, perfil X25519 + ML-KEM-768",
+            "roto: X25519, ya tiene su secreto",
+            "roto: ML-KEM-768, ya tiene su secreto",
+            "AES-256-GCM: 6 mensajes descifrados"
+          ],
+          "rotos": [
+            "X25519",
+            "ML-KEM-768"
+          ],
+          "consultas": 2,
+          "exito": true,
+          "cliente": [
+            "Hola, ¿me pasas la contraseña del servidor de backups?",
+            "¿Y el código de la caja fuerte de la oficina?",
+            "Hecho. ¡Gracias!"
+          ],
+          "servidor": [
+            "Claro: Hielo-Serac-2026!",
+            "4815-1623. Bórralo después de leerlo.",
+            "De nada. ¡Hasta el lunes!"
+          ],
+          "segundos": 0.00601692300006107
+        },
+        "B": {
+          "perfil": "B",
+          "pasos": [
+            "Handshake leído de la captura: 6.847 bytes, perfil P-384 + ML-KEM-1024",
+            "roto: P-384, ya tiene su secreto",
+            "roto: ML-KEM-1024, ya tiene su secreto",
+            "AES-256-GCM: 6 mensajes descifrados"
+          ],
+          "rotos": [
+            "P-384",
+            "ML-KEM-1024"
+          ],
+          "consultas": 2,
+          "exito": true,
+          "cliente": [
+            "Hola, ¿me pasas la contraseña del servidor de backups?",
+            "¿Y el código de la caja fuerte de la oficina?",
+            "Hecho. ¡Gracias!"
+          ],
+          "servidor": [
+            "Claro: Hielo-Serac-2026!",
+            "4815-1623. Bórralo después de leerlo.",
+            "De nada. ¡Hasta el lunes!"
+          ],
+          "segundos": 0.007162762998632388
+        },
+        "C": {
+          "perfil": "C",
+          "pasos": [
+            "Handshake leído de la captura: 17.204 bytes, perfil P-384 + HQC-192",
+            "roto: P-384, ya tiene su secreto",
+            "en pie: HQC-192: se basa en códigos correctores, no en retículos; aquí nadie lo ha roto",
+            "AES-256-GCM rechaza el primer mensaje (InvalidTag): le falta un secreto"
+          ],
+          "rotos": [
+            "P-384"
+          ],
+          "consultas": 1,
+          "exito": false,
+          "cliente": [],
+          "servidor": [],
+          "segundos": 0.004006506000223453
+        }
+      }
+    }
+  },
+  "una_linea": {
+    "antes": "activo = \"A\"",
+    "despues": "activo = \"C\"",
+    "perfil_antes": "A",
+    "perfil_despues": "C",
+    "escenario": "cae_mlkem",
+    "exito_antes": true,
+    "exito_despues": false
+  },
+  "firma": {
+    "bytes": {
+      "total": 3419,
+      "ECDSA P-384": 102,
+      "ML-DSA-65": 3309
+    },
+    "ataques": {
+      "cambia un byte del intercambio": {
+        "detectado": true,
+        "comprobacion": {
+          "ECDSA P-384": false,
+          "ML-DSA-65": false
+        }
+      },
+      "se hace pasar por el servidor": {
+        "detectado": true,
+        "comprobacion": {
+          "ECDSA P-384": false,
+          "ML-DSA-65": false
+        }
+      },
+      "rebaja el perfil A a clásico (downgrade)": {
+        "detectado": true,
+        "comprobacion": {
+          "ECDSA P-384": false,
+          "ML-DSA-65": false
+        }
+      },
+      "tras el Q-Day: ECDSA buena, ML-DSA inventada": {
+        "detectado": true,
+        "comprobacion": {
+          "ECDSA P-384": true,
+          "ML-DSA-65": false
+        }
+      }
+    }
+  }
+}

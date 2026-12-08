@@ -1,0 +1,422 @@
+{
+  "modo": "completo",
+  "proverif": "2.05",
+  "escenarios": [
+    {
+      "escenario": "handshake",
+      "titulo": "Perfil A con firma híbrida (Fase 6)",
+      "explicacion": "El atacante controla la red pero no rompe nada.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": []
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_2,sh_2)) ==> inj-event(ServidorEnvia(ch_2,sh_2))",
+          "traza": []
+        }
+      ],
+      "segundos": 0.025939331000699895,
+      "n_consultas": 2
+    },
+    {
+      "escenario": "hibrido_qday",
+      "titulo": "Q-Day contra el perfil A",
+      "explicacion": "Shor rompe la curva y ECDSA; quedan ML-KEM y ML-DSA.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": []
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_2,sh_2)) ==> inj-event(ServidorEnvia(ch_2,sh_2))",
+          "traza": []
+        }
+      ],
+      "segundos": 0.04951374899974326,
+      "n_consultas": 2
+    },
+    {
+      "escenario": "clasico_qday",
+      "titulo": "Q-Day contra el perfil clásico",
+      "explicacion": "Solo curva: harvest now, decrypt later (aunque la firma híbrida aguante).",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": false,
+          "valor": "false",
+          "cumple": false,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": [
+            "new skc: sk_ecdsa creating skc_2 at {1}",
+            "new skq: sk_mldsa creating skq_2 at {2}",
+            "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+            "new x: exponente creating x_2 at {7} in copy a",
+            "new rc: nonce creating rc_3 at {8} in copy a",
+            "out(c, (~M_2,~M_3,~M_4)) with ~M_2 = PCLASICO, ~M_3 = rc_3, ~M_4 = exp(g,x_2) at {10} in copy a",
+            "in(c, (PCLASICO,~M_3,~M_4)) with ~M_3 = rc_3, ~M_4 = exp(g,x_2) at {21} in copy a_1",
+            "new y: exponente creating y_2 at {23} in copy a_1",
+            "new rs_1: nonce creating rs_3 at {24} in copy a_1",
+            "out(c, (~M_5,~M_6,~M_7,~M_8)) with ~M_5 = rs_3, ~M_6 = exp(g,y_2), ~M_7 = firmar_e(((PCLASICO,rc_3,exp(g,x_2)),(rs_3,exp(g,y_2))),skc_2), ~M_8 = firmar_q(((PCLASICO,rc_3,exp(g,x_2)),(rs_3,exp(g,y_2))),skq_2) at {28} in copy a_1",
+            "in(c, (~M_5,~M_6,~M_7,~M_8)) with ~M_5 = rs_3, ~M_6 = exp(g,y_2), ~M_7 = firmar_e(((PCLASICO,rc_3,exp(g,x_2)),(rs_3,exp(g,y_2))),skc_2), ~M_8 = firmar_q(((PCLASICO,rc_3,exp(g,x_2)),(rs_3,exp(g,y_2))),skq_2) at {11} in copy a",
+            "out(c, ~M_9) with ~M_9 = cifrar(secretoC,hkdf_clasico(exp(exp(g,y_2),x_2),((PCLASICO,rc_3,exp(g,x_2)),(rs_3,exp(g,y_2))))) at {17} in copy a",
+            "The attacker has the message descifrar(~M_9,hkdf_clasico(exp(~M_6,shor(~M_4)),((PCLASICO,~M_3,~M_4),(~M_5,~M_6)))) = secretoC."
+          ]
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_2,sh_2)) ==> inj-event(ServidorEnvia(ch_2,sh_2))",
+          "traza": []
+        }
+      ],
+      "segundos": 0.025915215999702923,
+      "n_consultas": 2
+    },
+    {
+      "escenario": "kem_roto",
+      "titulo": "ML-KEM roto, curvas sanas",
+      "explicacion": "Un fallo futuro en ML-KEM: el híbrido sigue en pie (defensa en profundidad).",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": []
+        }
+      ],
+      "segundos": 0.01619992699852446,
+      "n_consultas": 1
+    },
+    {
+      "escenario": "ambos_rotos",
+      "titulo": "Comprobación: curva y ML-KEM rotos",
+      "explicacion": "Si se rompen los dos, debe caer; si no, el modelo estaría mal.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": false,
+          "valor": "false",
+          "cumple": false,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": [
+            "new skc: sk_ecdsa creating skc_2 at {1}",
+            "new skq: sk_mldsa creating skq_2 at {2}",
+            "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+            "new x: exponente creating x_2 at {9} in copy a",
+            "new skK: kem_sk creating skK_2 at {10} in copy a",
+            "new rc: nonce creating rc_3 at {11} in copy a",
+            "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+            "in(c, (PA,~M_3,~M_4,~M_5)) with ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {31} in copy a_1",
+            "new y: exponente creating y_2 at {33} in copy a_1",
+            "new rs_1: nonce creating rs_3 at {34} in copy a_1",
+            "new r: nonce creating r_2 at {35} in copy a_1",
+            "out(c, (~M_6,~M_7,~M_8,~M_9,~M_10)) with ~M_6 = rs_3, ~M_7 = exp(g,y_2), ~M_8 = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2), ~M_9 = firmar_e(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(rs_3,exp(g,y_2),kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2))),skc_2), ~M_10 = firmar_q(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(rs_3,exp(g,y_2),kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2))),skq_2) at {39} in copy a_1",
+            "in(c, (~M_6,~M_7,~M_8,~M_9,~M_10)) with ~M_6 = rs_3, ~M_7 = exp(g,y_2), ~M_8 = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2), ~M_9 = firmar_e(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(rs_3,exp(g,y_2),kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2))),skc_2), ~M_10 = firmar_q(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(rs_3,exp(g,y_2),kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2))),skq_2) at {15} in copy a",
+            "out(c, ~M_11) with ~M_11 = cifrar(secretoC,hkdf(exp(exp(g,y_2),x_2),kem_ss_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2),((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(rs_3,exp(g,y_2),kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),r_2))))) at {27} in copy a",
+            "The attacker has the message descifrar(~M_11,hkdf(exp(~M_7,shor(~M_4)),kem_decaps(MLKEM,romper_mlkem(~M_5),~M_8),((PA,~M_3,~M_4,~M_5),(~M_6,~M_7,~M_8)))) = secretoC."
+          ]
+        }
+      ],
+      "segundos": 0.02392451999912737,
+      "n_consultas": 1
+    },
+    {
+      "escenario": "perfil_c",
+      "titulo": "Mismo atacante, perfil C (HQC)",
+      "explicacion": "Crypto-agility: cambiar de perfil devuelve la seguridad.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": []
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_2,sh_2)) ==> inj-event(ServidorEnvia(ch_2,sh_2))",
+          "traza": []
+        }
+      ],
+      "segundos": 0.04792523899959633,
+      "n_consultas": 2
+    },
+    {
+      "escenario": "downgrade",
+      "titulo": "Downgrade: el servidor también acepta clásico",
+      "explicacion": "Con Shor, rebajar a clásico lo leería todo; el perfil va firmado.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": []
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": true,
+          "valor": "true",
+          "cumple": true,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_3,sh_3)) ==> inj-event(ServidorEnvia(ch_3,sh_3))",
+          "traza": []
+        }
+      ],
+      "segundos": 0.04066781700021238,
+      "n_consultas": 2
+    },
+    {
+      "escenario": "solo_ecdsa_qday",
+      "titulo": "Versión rota: solo ECDSA tras el Q-Day",
+      "explicacion": "Un atacante ACTIVO con Shor falsifica la firma y se pone en medio.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": false,
+          "valor": "false",
+          "cumple": false,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": [
+            "new skc: sk_ecdsa creating skc_2 at {1}",
+            "new skq: sk_mldsa creating skq_2 at {2}",
+            "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+            "new x: exponente creating x_2 at {9} in copy a",
+            "new skK: kem_sk creating skK_2 at {10} in copy a",
+            "new rc: nonce creating rc_3 at {11} in copy a",
+            "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+            "in(c, (a_1,g,kem_ct_de(MLKEM,~M_5,a_2),firmar_e(((~M_2,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))),shor_ecdsa(~M)),a_3)) with kem_ct_de(MLKEM,~M_5,a_2) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2), firmar_e(((~M_2,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))),shor_ecdsa(~M)) = firmar_e(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))),skc_2) at {15} in copy a",
+            "out(c, ~M_6) with ~M_6 = cifrar(secretoC,hkdf(exp(g,x_2),kem_ss_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2),((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))))) at {24} in copy a",
+            "The attacker has the message descifrar(~M_6,hkdf(~M_4,kem_ss_de(MLKEM,~M_5,a_2),((PA,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))))) = secretoC."
+          ]
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": false,
+          "valor": "false",
+          "cumple": false,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_2,sh_2)) ==> inj-event(ServidorEnvia(ch_2,sh_2))",
+          "traza": [
+            "new skc: sk_ecdsa creating skc_2 at {1}",
+            "new skq: sk_mldsa creating skq_2 at {2}",
+            "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+            "new x: exponente creating x_2 at {9} in copy a",
+            "new skK: kem_sk creating skK_2 at {10} in copy a",
+            "new rc: nonce creating rc_3 at {11} in copy a",
+            "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+            "in(c, (a_1,a_2,kem_ct_de(MLKEM,~M_5,a_3),firmar_e(((~M_2,~M_3,~M_4,~M_5),(a_1,a_2,kem_ct_de(MLKEM,~M_5,a_3))),shor_ecdsa(~M)),a_4)) with kem_ct_de(MLKEM,~M_5,a_3) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_3), firmar_e(((~M_2,~M_3,~M_4,~M_5),(a_1,a_2,kem_ct_de(MLKEM,~M_5,a_3))),shor_ecdsa(~M)) = firmar_e(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,a_2,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_3))),skc_2) at {15} in copy a",
+            "The event ClienteAcepta((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,a_2,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_3))) is executed at {23} in copy a."
+          ]
+        }
+      ],
+      "segundos": 0.03615306799838436,
+      "n_consultas": 2
+    },
+    {
+      "escenario": "sin_firma",
+      "titulo": "Versión rota: sin firma",
+      "explicacion": "Nadie autentica al servidor: ataque de hombre en medio.",
+      "filas": [
+        {
+          "propiedad": "secreto",
+          "esperado": false,
+          "valor": "false",
+          "cumple": false,
+          "como_esperabamos": true,
+          "consulta": "not attacker(secretoC[])",
+          "traza": [
+            "new skc: sk_ecdsa creating skc_2 at {1}",
+            "new skq: sk_mldsa creating skq_2 at {2}",
+            "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+            "new x: exponente creating x_2 at {9} in copy a",
+            "new skK: kem_sk creating skK_2 at {10} in copy a",
+            "new rc: nonce creating rc_3 at {11} in copy a",
+            "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+            "in(c, (a_1,g,kem_ct_de(MLKEM,~M_5,a_2),a_3,a_4)) with kem_ct_de(MLKEM,~M_5,a_2) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2) at {15} in copy a",
+            "out(c, ~M_6) with ~M_6 = cifrar(secretoC,hkdf(exp(g,x_2),kem_ss_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2),((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))))) at {20} in copy a",
+            "The attacker has the message descifrar(~M_6,hkdf(~M_4,kem_ss_de(MLKEM,~M_5,a_2),((PA,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))))) = secretoC."
+          ]
+        },
+        {
+          "propiedad": "autenticación",
+          "esperado": false,
+          "valor": "false",
+          "cumple": false,
+          "como_esperabamos": true,
+          "consulta": "inj-event(ClienteAcepta(ch_2,sh_2)) ==> inj-event(ServidorEnvia(ch_2,sh_2))",
+          "traza": [
+            "new skc: sk_ecdsa creating skc_2 at {1}",
+            "new skq: sk_mldsa creating skq_2 at {2}",
+            "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+            "new x: exponente creating x_2 at {9} in copy a",
+            "new skK: kem_sk creating skK_2 at {10} in copy a",
+            "new rc: nonce creating rc_3 at {11} in copy a",
+            "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+            "in(c, (a_1,a_2,kem_ct_de(MLKEM,~M_5,a_3),a_4,a_5)) with kem_ct_de(MLKEM,~M_5,a_3) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_3) at {15} in copy a",
+            "The event ClienteAcepta((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,a_2,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_3))) is executed at {19} in copy a."
+          ]
+        }
+      ],
+      "segundos": 0.028166939999209717,
+      "n_consultas": 2
+    }
+  ],
+  "n_escenarios": 9,
+  "n_propiedades": 16,
+  "trazas": {
+    "sin_firma": {
+      "titulo": "Versión rota: sin firma",
+      "traza": [
+        "new skc: sk_ecdsa creating skc_2 at {1}",
+        "new skq: sk_mldsa creating skq_2 at {2}",
+        "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+        "new x: exponente creating x_2 at {9} in copy a",
+        "new skK: kem_sk creating skK_2 at {10} in copy a",
+        "new rc: nonce creating rc_3 at {11} in copy a",
+        "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+        "in(c, (a_1,g,kem_ct_de(MLKEM,~M_5,a_2),a_3,a_4)) with kem_ct_de(MLKEM,~M_5,a_2) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2) at {15} in copy a",
+        "out(c, ~M_6) with ~M_6 = cifrar(secretoC,hkdf(exp(g,x_2),kem_ss_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2),((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))))) at {20} in copy a",
+        "The attacker has the message descifrar(~M_6,hkdf(~M_4,kem_ss_de(MLKEM,~M_5,a_2),((PA,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))))) = secretoC."
+      ],
+      "pasos": [
+        {
+          "de": "cliente",
+          "a": "atacante",
+          "texto": "ClientHello: perfil A, g^x, pk de ML-KEM",
+          "detalle": "el atacante lo intercepta; el servidor de verdad no lo recibe"
+        },
+        {
+          "de": "atacante",
+          "a": "cliente",
+          "texto": "ServerHello falso: g^1 y un ct de ML-KEM suyo",
+          "detalle": "las firmas son basura: el cliente no las comprueba",
+          "falsifica_ecdsa": false
+        },
+        {
+          "de": "cliente",
+          "a": "atacante",
+          "texto": "AES-GCM(secretoC) con la clave derivada",
+          "detalle": "el cliente cree que habla con el servidor"
+        },
+        {
+          "de": "atacante",
+          "a": "atacante",
+          "texto": "rehace la clave y lee secretoC",
+          "detalle": "eligió él los dos secretos (el de la curva y el de ML-KEM)"
+        }
+      ],
+      "explicada": [
+        "1. ClientHello: perfil A, g^x, pk de ML-KEM: el atacante lo intercepta; el servidor de verdad no lo recibe.",
+        "2. ServerHello falso: g^1 y un ct de ML-KEM suyo: las firmas son basura: el cliente no las comprueba.",
+        "3. AES-GCM(secretoC) con la clave derivada: el cliente cree que habla con el servidor.",
+        "4. Rehace la clave y lee secretoC: eligió él los dos secretos (el de la curva y el de ML-KEM)."
+      ]
+    },
+    "solo_ecdsa_qday": {
+      "titulo": "Versión rota: solo ECDSA tras el Q-Day",
+      "traza": [
+        "new skc: sk_ecdsa creating skc_2 at {1}",
+        "new skq: sk_mldsa creating skq_2 at {2}",
+        "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+        "new x: exponente creating x_2 at {9} in copy a",
+        "new skK: kem_sk creating skK_2 at {10} in copy a",
+        "new rc: nonce creating rc_3 at {11} in copy a",
+        "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+        "in(c, (a_1,g,kem_ct_de(MLKEM,~M_5,a_2),firmar_e(((~M_2,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))),shor_ecdsa(~M)),a_3)) with kem_ct_de(MLKEM,~M_5,a_2) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2), firmar_e(((~M_2,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))),shor_ecdsa(~M)) = firmar_e(((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))),skc_2) at {15} in copy a",
+        "out(c, ~M_6) with ~M_6 = cifrar(secretoC,hkdf(exp(g,x_2),kem_ss_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2),((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))))) at {24} in copy a",
+        "The attacker has the message descifrar(~M_6,hkdf(~M_4,kem_ss_de(MLKEM,~M_5,a_2),((PA,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))))) = secretoC."
+      ],
+      "pasos": [
+        {
+          "de": "cliente",
+          "a": "atacante",
+          "texto": "ClientHello: perfil A, g^x, pk de ML-KEM",
+          "detalle": "el atacante lo intercepta; el servidor de verdad no lo recibe"
+        },
+        {
+          "de": "atacante",
+          "a": "cliente",
+          "texto": "ServerHello falso: g^1 y un ct de ML-KEM suyo",
+          "detalle": "firma ECDSA falsificada con la clave que le da Shor; la ML-DSA es basura",
+          "falsifica_ecdsa": true
+        },
+        {
+          "de": "cliente",
+          "a": "atacante",
+          "texto": "AES-GCM(secretoC) con la clave derivada",
+          "detalle": "el cliente cree que habla con el servidor"
+        },
+        {
+          "de": "atacante",
+          "a": "atacante",
+          "texto": "rehace la clave y lee secretoC",
+          "detalle": "eligió él los dos secretos (el de la curva y el de ML-KEM)"
+        }
+      ],
+      "explicada": [
+        "1. ClientHello: perfil A, g^x, pk de ML-KEM: el atacante lo intercepta; el servidor de verdad no lo recibe.",
+        "2. ServerHello falso: g^1 y un ct de ML-KEM suyo: firma ECDSA falsificada con la clave que le da Shor; la ML-DSA es basura.",
+        "3. AES-GCM(secretoC) con la clave derivada: el cliente cree que habla con el servidor.",
+        "4. Rehace la clave y lee secretoC: eligió él los dos secretos (el de la curva y el de ML-KEM)."
+      ]
+    }
+  },
+  "traza_mitm": [
+    "new skc: sk_ecdsa creating skc_2 at {1}",
+    "new skq: sk_mldsa creating skq_2 at {2}",
+    "out(c, (~M,~M_1)) with ~M = pk_e(skc_2), ~M_1 = pk_q(skq_2) at {3}",
+    "new x: exponente creating x_2 at {9} in copy a",
+    "new skK: kem_sk creating skK_2 at {10} in copy a",
+    "new rc: nonce creating rc_3 at {11} in copy a",
+    "out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = PA, ~M_3 = rc_3, ~M_4 = exp(g,x_2), ~M_5 = kem_pk_de(MLKEM,skK_2) at {14} in copy a",
+    "in(c, (a_1,g,kem_ct_de(MLKEM,~M_5,a_2),a_3,a_4)) with kem_ct_de(MLKEM,~M_5,a_2) = kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2) at {15} in copy a",
+    "out(c, ~M_6) with ~M_6 = cifrar(secretoC,hkdf(exp(g,x_2),kem_ss_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2),((PA,rc_3,exp(g,x_2),kem_pk_de(MLKEM,skK_2)),(a_1,g,kem_ct_de(MLKEM,kem_pk_de(MLKEM,skK_2),a_2))))) at {20} in copy a",
+    "The attacker has the message descifrar(~M_6,hkdf(~M_4,kem_ss_de(MLKEM,~M_5,a_2),((PA,~M_3,~M_4,~M_5),(a_1,g,kem_ct_de(MLKEM,~M_5,a_2))))) = secretoC."
+  ],
+  "traza_mitm_explicada": [
+    "1. ClientHello: perfil A, g^x, pk de ML-KEM: el atacante lo intercepta; el servidor de verdad no lo recibe.",
+    "2. ServerHello falso: g^1 y un ct de ML-KEM suyo: las firmas son basura: el cliente no las comprueba.",
+    "3. AES-GCM(secretoC) con la clave derivada: el cliente cree que habla con el servidor.",
+    "4. Rehace la clave y lee secretoC: eligió él los dos secretos (el de la curva y el de ML-KEM)."
+  ],
+  "todo_como_esperado": true
+}

@@ -1,0 +1,11 @@
+(* CryptoSerac · Fase 7 · 4 · ML-KEM roto, curvas sanas (perfil A).
+   Esperado: el secreto aguanta (defensa en profundidad). *)
+
+fun romper_mlkem(kem_pk): kem_sk reduc forall sk: kem_sk; romper_mlkem(kem_pk_de(MLKEM, sk)) = sk.
+
+query attacker(secretoC).
+
+process
+  new skc: sk_ecdsa; new skq: sk_mldsa;
+  out(c, (pk_e(skc), pk_q(skq)));          (* las claves públicas del servidor son públicas *)
+  ( (!Cliente(pk_e(skc), pk_q(skq), FIRMA_HIBRIDA, PA)) | (!Servidor(skc, skq)) )

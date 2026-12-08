@@ -1,0 +1,16 @@
+✓ Entorno       bare metal (sin VM ni contenedor)
+· CPU           Intel Core 7 150U
+· Núcleos       10 físicos / 12 lógicos
+⚠ CPU híbrida   2P (CPUs 0-3) + 8E (CPUs 4-11)
+    → Fase 5: fija la medición a un núcleo P (taskset -c 3); P y E tienen latencias distintas
+⚠ Governor      powersave (EPP: balance_power)
+    → Fase 5: pasar a 'performance' (sudo cpupower frequency-set -g performance)
+⚠ Turbo boost   activo
+    → Fase 5: desactivarlo mientras medimos (echo 1 | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo)
+⚠ SMT/HT        activo
+    → Fase 5: deja libre el hilo hermano del núcleo que usemos
+· isolcpus      ninguno
+    → opcional: isolcpus/nohz_full en GRUB (requiere reiniciar; te preguntaré)
+✓ TSC           constant_tsc + nonstop_tsc
+✓ Python        3.14.10
+10 comprobaciones · 4 avisos · 0 pendientes

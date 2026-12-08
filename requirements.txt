@@ -1,0 +1,28 @@
+# CryptoSerac · dependencias (mínimas, ver README)
+# Núcleo científico
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+# Primitivas clásicas (X25519, P-384, ECDSA, HKDF, AES-GCM, RSA de referencia)
+cryptography>=43
+# Puente Python <-> C para la víctima de la Fase 5
+cffi>=1.17
+# Shor de juguete (Fase 4), solo simulador local
+qiskit>=1.2
+qiskit-aer>=0.15
+# Tests, fuzzing y lint
+pytest>=8.3
+hypothesis>=6.112
+ruff>=0.6
+# Terminal bonita y dashboard
+rich>=13.8
+plotly>=5.24
+# Vídeo
+Pillow>=10.4
+imageio-ffmpeg>=0.5
+# kyber-py: SOLO para comparar con nuestro ML-KEM (nunca como implementación)
+kyber-py>=1.0
+# dilithium-py: ML-DSA-65 para la firma híbrida de la Fase 6 (ML-DSA no lo implementamos nosotros)
+dilithium-py>=1.5
+# Opcional (Fase 6, perfil C con HQC): liboqs-python. No va aquí porque necesita compilar liboqs (C):
+# python scripts/instalar_liboqs.py lo hace sin sudo (en ~/_oqs). Sin ella, el perfil C sale "no disponible".

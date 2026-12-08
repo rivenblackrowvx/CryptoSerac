@@ -1,0 +1,41 @@
+# CI de CryptoSerac: lint con ruff + tests con pytest.
+# Corre en las máquinas de GitHub (que son VMs): por eso los tests de
+# mediciones de tiempo (marca "timing") se saltan aquí y solo valen en bare metal.
+# El laboratorio de la Fase 8 (marca "laboratorio") arranca sshd sin root: tampoco se puede en estas VMs.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Tests (pytest)
+        env:
+          CI: "true"
+        run: pytest -m "not timing and not proverif and not laboratorio"

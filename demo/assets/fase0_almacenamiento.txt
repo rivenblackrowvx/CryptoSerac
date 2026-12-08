@@ -1,0 +1,6 @@
+✓ Almacenamiento 957,6 MB de 18 GB [█░░░░░░░░░] 5 %
+    .git               55,8 MB  (507 ficheros)
+    .venv             773,5 MB  (19047 ficheros)
+    demo               33,9 MB  (155 ficheros)
+    resto del repo     39,8 MB  (931 ficheros)
+    extra: /usr/lib64/ocaml   54,6 MB  (379 ficheros)

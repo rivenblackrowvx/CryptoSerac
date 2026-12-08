@@ -1,0 +1,13 @@
+(* CryptoSerac · Fase 7 · 2 · Q-Day contra el perfil A: Shor rompe la curva Y la firma ECDSA.
+   La propiedad híbrida: el secreto aguanta (falta ML-KEM) y la autenticación también (falta ML-DSA). *)
+
+fun shor(G): exponente reduc forall x: exponente; shor(exp(g, x)) = x.
+fun shor_ecdsa(pk_ecdsa): sk_ecdsa reduc forall k: sk_ecdsa; shor_ecdsa(pk_e(k)) = k.
+
+query attacker(secretoC).
+query ch: bitstring, sh: bitstring; inj-event(ClienteAcepta(ch, sh)) ==> inj-event(ServidorEnvia(ch, sh)).
+
+process
+  new skc: sk_ecdsa; new skq: sk_mldsa;
+  out(c, (pk_e(skc), pk_q(skq)));          (* las claves públicas del servidor son públicas *)
+  ( (!Cliente(pk_e(skc), pk_q(skq), FIRMA_HIBRIDA, PA)) | (!Servidor(skc, skq)) )

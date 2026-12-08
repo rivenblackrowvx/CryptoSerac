@@ -1,0 +1,859 @@
+{
+  "modo": "completo",
+  "rechazo": "example.com:443 (tls) no está en config/allowed_hosts.toml: no lo escaneo",
+  "lista_blanca": [
+    "laboratorio · TLS",
+    "laboratorio · SSH"
+  ],
+  "cambios": {
+    "sshd_config": [
+      [
+        "# claves de host: rsa 2048 + ecdsa 256",
+        "# claves de host: ed25519"
+      ],
+      [
+        "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha1",
+        "KexAlgorithms mlkem768x25519-sha256,mlkem1024nistp384-sha384"
+      ],
+      [
+        "HostKeyAlgorithms ssh-rsa,rsa-sha2-256,ecdsa-sha2-nistp256",
+        "HostKeyAlgorithms ssh-ed25519"
+      ],
+      [
+        "Ciphers aes128-ctr,aes256-cbc,chacha20-poly1305@openssh.com",
+        "Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com"
+      ],
+      [
+        "MACs hmac-sha1,hmac-sha2-256",
+        "MACs hmac-sha2-512-etm@openssh.com"
+      ]
+    ],
+    "nginx (TLS)": [
+      [
+        "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+        "ssl_protocols TLSv1.3;"
+      ],
+      [
+        "ssl_ecdh_curve x25519:secp256r1;",
+        "ssl_ecdh_curve X25519MLKEM768:SecP384r1MLKEM1024;"
+      ],
+      [
+        "ssl_certificate cert_rsa2048_sha256.pem;",
+        "ssl_certificate cert_p384_sha384.pem;"
+      ],
+      [
+        "# chmod 644 clave.pem",
+        "# chmod 600 clave.pem"
+      ]
+    ]
+  },
+  "estados": {
+    "antes": {
+      "titulo": "Antes: servidor sin revisar",
+      "resumen": {
+        "total": 31,
+        "rojo": 10,
+        "ambar": 13,
+        "verde": 8,
+        "pct_vulnerable": 74.2,
+        "pct_rojo": 32.3
+      },
+      "segundos": 0.27,
+      "hallazgos": [
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · versión",
+          "algoritmo": "TLSv1",
+          "semaforo": "rojo",
+          "motivo": "TLSv1 está retirado (RFC 8996, 2021)",
+          "recomendacion": "desactivar; mínimo TLS 1.2, mejor solo 1.3",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · versión",
+          "algoritmo": "TLSv1.1",
+          "semaforo": "rojo",
+          "motivo": "TLSv1.1 está retirado (RFC 8996, 2021)",
+          "recomendacion": "desactivar; mínimo TLS 1.2, mejor solo 1.3",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · versión",
+          "algoritmo": "TLSv1.2",
+          "semaforo": "ambar",
+          "motivo": "TLS 1.2 no negocia los grupos híbridos PQC en la práctica",
+          "recomendacion": "dejar TLS 1.3 (con X25519MLKEM768) como principal",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · grupo",
+          "algoritmo": "x25519",
+          "semaforo": "ambar",
+          "motivo": "X25519: bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "solo dentro de X25519MLKEM768",
+          "ranking": "x25519",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · grupo",
+          "algoritmo": "secp256r1",
+          "semaforo": "rojo",
+          "motivo": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "sustituir por P-384 o híbrido; Chrome 15/03/2027",
+          "ranking": "p256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · grupo",
+          "algoritmo": "DHE-2048",
+          "semaforo": "ambar",
+          "motivo": "DHE-2048: Diffie-Hellman clásico (Shor)",
+          "recomendacion": "ofrecer X25519MLKEM768 primero",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · suite",
+          "algoritmo": "ECDHE-RSA-AES256-SHA",
+          "semaforo": "ambar",
+          "motivo": "ECDHE-RSA-AES256-SHA: modo CBC con HMAC (Lucky13, POODLE en TLS 1.0)",
+          "recomendacion": "solo suites AEAD (GCM o ChaCha20-Poly1305)",
+          "ranking": null,
+          "detalle": {
+            "con": "TLSv1"
+          }
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · suite",
+          "algoritmo": "ECDHE-RSA-AES256-GCM-SHA384",
+          "semaforo": "verde",
+          "motivo": "ECDHE-RSA-AES256-GCM-SHA384: AEAD de 256 bits",
+          "recomendacion": "usar por defecto",
+          "ranking": "aes256",
+          "detalle": {
+            "con": "TLSv1.2"
+          }
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · certificado",
+          "algoritmo": "RSA-2048",
+          "semaforo": "ambar",
+          "motivo": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)",
+          "recomendacion": "migrar: NIST lo retira tras 2030",
+          "ranking": "rsa2048",
+          "detalle": {
+            "tipo": "RSA",
+            "bits": 2048,
+            "firma": "sha256WithRSAEncryption",
+            "sujeto": "CN=laboratorio-antes.cryptoserac.local",
+            "emisor": "CN=laboratorio-antes.cryptoserac.local",
+            "caduca": "2027-03-08",
+            "autofirmado": true
+          }
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · firma del certificado",
+          "algoritmo": "sha256WithRSAEncryption",
+          "semaforo": "verde",
+          "motivo": "sha256WithRSAEncryption: hash de la firma correcto",
+          "recomendacion": "sin cambios",
+          "ranking": "sha256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · kex",
+          "algoritmo": "curve25519-sha256",
+          "semaforo": "ambar",
+          "motivo": "X25519: bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "solo dentro de X25519MLKEM768",
+          "ranking": "x25519",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · kex",
+          "algoritmo": "ecdh-sha2-nistp256",
+          "semaforo": "rojo",
+          "motivo": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "sustituir por P-384 o híbrido; Chrome 15/03/2027",
+          "ranking": "p256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · kex",
+          "algoritmo": "diffie-hellman-group14-sha1",
+          "semaforo": "rojo",
+          "motivo": "diffie-hellman-group14-sha1: DH clásico con SHA-1",
+          "recomendacion": "quitar de KexAlgorithms",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · firma de host",
+          "algoritmo": "rsa-sha2-256",
+          "semaforo": "ambar",
+          "motivo": "rsa-sha2-256: RSA (Shor)",
+          "recomendacion": "puente: clave de host Ed25519 o P-384",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · firma de host",
+          "algoritmo": "ssh-rsa",
+          "semaforo": "rojo",
+          "motivo": "ssh-rsa: firma con SHA-1",
+          "recomendacion": "quitar de HostKeyAlgorithms",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · firma de host",
+          "algoritmo": "ecdsa-sha2-nistp256",
+          "semaforo": "rojo",
+          "motivo": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "sustituir por P-384 o híbrido; Chrome 15/03/2027",
+          "ranking": "p256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · clave de host",
+          "algoritmo": "P-256",
+          "semaforo": "rojo",
+          "motivo": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "sustituir por P-384 o híbrido; Chrome 15/03/2027",
+          "ranking": "p256",
+          "detalle": {
+            "tipo": "P-256",
+            "bits": 256,
+            "ssh": "ecdsa-sha2-nistp256"
+          }
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · clave de host",
+          "algoritmo": "RSA-2048",
+          "semaforo": "ambar",
+          "motivo": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)",
+          "recomendacion": "migrar: NIST lo retira tras 2030",
+          "ranking": "rsa2048",
+          "detalle": {
+            "tipo": "RSA",
+            "bits": 2048,
+            "ssh": "ssh-rsa"
+          }
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · cifrado",
+          "algoritmo": "aes128-ctr",
+          "semaforo": "ambar",
+          "motivo": "AES-128: sin cambios (ataque cuántico: Grover)",
+          "recomendacion": "vale hoy; AES-256 para datos de vida larga",
+          "ranking": "aes128",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · cifrado",
+          "algoritmo": "aes256-cbc",
+          "semaforo": "ambar",
+          "motivo": "aes256-cbc: modo CBC (sin autenticar)",
+          "recomendacion": "usar AEAD: AES-256-GCM o ChaCha20-Poly1305",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · cifrado",
+          "algoritmo": "chacha20-poly1305@openssh.com",
+          "semaforo": "verde",
+          "motivo": "chacha20-poly1305@openssh.com: 256 bits, AEAD o CTR",
+          "recomendacion": "usar por defecto",
+          "ranking": "aes256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · MAC",
+          "algoritmo": "hmac-sha1",
+          "semaforo": "ambar",
+          "motivo": "hmac-sha1: hash viejo",
+          "recomendacion": "hmac-sha2-512-etm@openssh.com",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · MAC",
+          "algoritmo": "hmac-sha2-256",
+          "semaforo": "verde",
+          "motivo": "hmac-sha2-256: SHA-2 o UMAC-128",
+          "recomendacion": "sin cambios",
+          "ranking": "sha256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/ssh_host_ecdsa_key",
+          "categoria": "fichero · clave privada",
+          "algoritmo": "OpenSSH",
+          "semaforo": "verde",
+          "motivo": "clave privada OpenSSH: inventariada (contenido no leído)",
+          "recomendacion": "sin cambios",
+          "ranking": null,
+          "detalle": {
+            "permisos": "600"
+          }
+        },
+        {
+          "objetivo": "claves/ssh_host_ecdsa_key.pub",
+          "categoria": "fichero · clave pública",
+          "algoritmo": "P-256",
+          "semaforo": "rojo",
+          "motivo": "P-256 (ECDSA/ECDH): bajo sospecha 🟡 (ataque cuántico: Shor)",
+          "recomendacion": "sustituir por P-384 o híbrido; Chrome 15/03/2027",
+          "ranking": "p256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/ssh_host_rsa_key",
+          "categoria": "fichero · clave privada",
+          "algoritmo": "OpenSSH",
+          "semaforo": "verde",
+          "motivo": "clave privada OpenSSH: inventariada (contenido no leído)",
+          "recomendacion": "sin cambios",
+          "ranking": null,
+          "detalle": {
+            "permisos": "600"
+          }
+        },
+        {
+          "objetivo": "claves/ssh_host_rsa_key.pub",
+          "categoria": "fichero · clave pública",
+          "algoritmo": "RSA-2048",
+          "semaforo": "ambar",
+          "motivo": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)",
+          "recomendacion": "migrar: NIST lo retira tras 2030",
+          "ranking": "rsa2048",
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/tls_cert.pem",
+          "categoria": "fichero · certificado",
+          "algoritmo": "RSA-2048",
+          "semaforo": "ambar",
+          "motivo": "RSA-2048: sin rotura pública ✅ (ataque cuántico: Shor)",
+          "recomendacion": "migrar: NIST lo retira tras 2030",
+          "ranking": "rsa2048",
+          "detalle": {
+            "tipo": "RSA",
+            "bits": 2048,
+            "firma": "sha256WithRSAEncryption",
+            "sujeto": "CN=laboratorio-antes.cryptoserac.local",
+            "emisor": "CN=laboratorio-antes.cryptoserac.local",
+            "caduca": "2027-03-08",
+            "autofirmado": true
+          }
+        },
+        {
+          "objetivo": "claves/tls_cert.pem",
+          "categoria": "fichero · firma del certificado",
+          "algoritmo": "sha256WithRSAEncryption",
+          "semaforo": "verde",
+          "motivo": "sha256WithRSAEncryption: hash de la firma correcto",
+          "recomendacion": "sin cambios",
+          "ranking": "sha256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/tls_clave.pem",
+          "categoria": "fichero · clave privada",
+          "algoritmo": "PKCS#8",
+          "semaforo": "verde",
+          "motivo": "clave privada PKCS#8: inventariada (contenido no leído)",
+          "recomendacion": "sin cambios",
+          "ranking": null,
+          "detalle": {
+            "permisos": "644"
+          }
+        },
+        {
+          "objetivo": "claves/tls_clave.pem",
+          "categoria": "fichero · permisos",
+          "algoritmo": "644",
+          "semaforo": "rojo",
+          "motivo": "clave privada legible por otros usuarios (644)",
+          "recomendacion": "chmod 600 tls_clave.pem",
+          "ranking": null,
+          "detalle": {
+            "permisos": "644"
+          }
+        }
+      ],
+      "objetivos": [
+        {
+          "objetivo": "laboratorio · TLS",
+          "tipo": "tls",
+          "host": "127.0.0.1",
+          "puerto": 18443,
+          "responde": true,
+          "versiones": {
+            "TLSv1": true,
+            "TLSv1.1": true,
+            "TLSv1.2": true,
+            "TLSv1.3": false
+          },
+          "grupos": {
+            "X25519MLKEM768": false,
+            "SecP256r1MLKEM768": false,
+            "SecP384r1MLKEM1024": false,
+            "x25519": true,
+            "secp256r1": true,
+            "secp384r1": false,
+            "secp521r1": false
+          },
+          "dh_finito": [
+            "DHE-2048"
+          ],
+          "suites": {
+            "ECDHE-RSA-AES256-SHA": "TLSv1",
+            "ECDHE-RSA-AES256-GCM-SHA384": "TLSv1.2"
+          },
+          "por_defecto": {
+            "version": "TLSv1.2",
+            "suite": "ECDHE-RSA-AES256-GCM-SHA384",
+            "grupo": "x25519"
+          },
+          "certificado": {
+            "tipo": "RSA",
+            "bits": 2048,
+            "firma": "sha256WithRSAEncryption",
+            "sujeto": "CN=laboratorio-antes.cryptoserac.local",
+            "emisor": "CN=laboratorio-antes.cryptoserac.local",
+            "caduca": "2027-03-08",
+            "autofirmado": true
+          }
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "tipo": "ssh",
+          "host": "127.0.0.1",
+          "puerto": 22299,
+          "responde": true,
+          "banner": "SSH-2.0-OpenSSH_10.2",
+          "listas": {
+            "kex": [
+              "curve25519-sha256",
+              "ecdh-sha2-nistp256",
+              "diffie-hellman-group14-sha1",
+              "ext-info-s",
+              "kex-strict-s-v00@openssh.com"
+            ],
+            "claves_host": [
+              "rsa-sha2-256",
+              "ssh-rsa",
+              "ecdsa-sha2-nistp256"
+            ],
+            "cifrados_c2s": [
+              "aes128-ctr",
+              "aes256-cbc",
+              "chacha20-poly1305@openssh.com"
+            ],
+            "cifrados_s2c": [
+              "aes128-ctr",
+              "aes256-cbc",
+              "chacha20-poly1305@openssh.com"
+            ],
+            "macs_c2s": [
+              "hmac-sha1",
+              "hmac-sha2-256"
+            ],
+            "macs_s2c": [
+              "hmac-sha1",
+              "hmac-sha2-256"
+            ],
+            "compresion_c2s": [
+              "none",
+              "zlib@openssh.com"
+            ],
+            "compresion_s2c": [
+              "none",
+              "zlib@openssh.com"
+            ],
+            "idiomas_c2s": [],
+            "idiomas_s2c": []
+          },
+          "claves_host": [
+            {
+              "tipo": "P-256",
+              "bits": 256,
+              "ssh": "ecdsa-sha2-nistp256"
+            },
+            {
+              "tipo": "RSA",
+              "bits": 2048,
+              "ssh": "ssh-rsa"
+            }
+          ]
+        },
+        {
+          "objetivo": "ficheros",
+          "tipo": "ficheros",
+          "rutas": [
+            "demo/tmp/laboratorio/claves"
+          ],
+          "ficheros_vistos": 6,
+          "responde": true
+        }
+      ]
+    },
+    "despues": {
+      "titulo": "Después: endurecido con PQC",
+      "resumen": {
+        "total": 18,
+        "rojo": 0,
+        "ambar": 5,
+        "verde": 13,
+        "pct_vulnerable": 27.8,
+        "pct_rojo": 0.0
+      },
+      "segundos": 0.18,
+      "hallazgos": [
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · versión",
+          "algoritmo": "TLSv1.3",
+          "semaforo": "verde",
+          "motivo": "TLS 1.3: el único con grupos híbridos PQC",
+          "recomendacion": "sin cambios",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · grupo",
+          "algoritmo": "X25519MLKEM768",
+          "semaforo": "verde",
+          "motivo": "X25519MLKEM768: híbrido con ML-KEM-768, aguanta el HNDL",
+          "recomendacion": "estándar de facto, en híbrido",
+          "ranking": "mlkem768",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · grupo",
+          "algoritmo": "SecP384r1MLKEM1024",
+          "semaforo": "verde",
+          "motivo": "SecP384r1MLKEM1024: híbrido con ML-KEM-1024",
+          "recomendacion": "máximo nivel (CNSA 2.0)",
+          "ranking": "mlkem1024",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · suite",
+          "algoritmo": "TLS_AES_256_GCM_SHA384",
+          "semaforo": "verde",
+          "motivo": "TLS_AES_256_GCM_SHA384: AEAD de 256 bits",
+          "recomendacion": "usar por defecto",
+          "ranking": "aes256",
+          "detalle": {
+            "con": "TLSv1.3"
+          }
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · certificado",
+          "algoritmo": "P-384",
+          "semaforo": "ambar",
+          "motivo": "P-384: puente recomendado (ataque cuántico: Shor)",
+          "recomendacion": "puente clásico (NSA, CERT-In)",
+          "ranking": "p384",
+          "detalle": {
+            "tipo": "P-384",
+            "bits": 384,
+            "firma": "ecdsa-with-SHA384",
+            "sujeto": "CN=laboratorio-despues.cryptoserac.local",
+            "emisor": "CN=laboratorio-despues.cryptoserac.local",
+            "caduca": "2027-03-08",
+            "autofirmado": true
+          }
+        },
+        {
+          "objetivo": "laboratorio · TLS",
+          "categoria": "TLS · firma del certificado",
+          "algoritmo": "ecdsa-with-SHA384",
+          "semaforo": "verde",
+          "motivo": "ecdsa-with-SHA384: hash de la firma correcto",
+          "recomendacion": "sin cambios",
+          "ranking": "sha256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · kex",
+          "algoritmo": "mlkem768x25519-sha256",
+          "semaforo": "verde",
+          "motivo": "mlkem768x25519-sha256: híbrido con ML-KEM-768, aguanta el HNDL",
+          "recomendacion": "estándar de facto, en híbrido",
+          "ranking": "mlkem768",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · kex",
+          "algoritmo": "mlkem1024nistp384-sha384",
+          "semaforo": "verde",
+          "motivo": "mlkem1024nistp384-sha384: híbrido con ML-KEM-1024",
+          "recomendacion": "máximo nivel (CNSA 2.0)",
+          "ranking": "mlkem1024",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · firma de host",
+          "algoritmo": "ssh-ed25519",
+          "semaforo": "ambar",
+          "motivo": "Ed25519: firma clásica de curva (Shor)",
+          "recomendacion": "aún no hay firma PQC en OpenSSH/WebPKI: vigilar y migrar en cuanto la haya",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · clave de host",
+          "algoritmo": "Ed25519",
+          "semaforo": "ambar",
+          "motivo": "Ed25519: firma clásica de curva (Shor)",
+          "recomendacion": "aún no hay firma PQC en OpenSSH/WebPKI: vigilar y migrar en cuanto la haya",
+          "ranking": null,
+          "detalle": {
+            "tipo": "Ed25519",
+            "bits": 256,
+            "ssh": "ssh-ed25519"
+          }
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · cifrado",
+          "algoritmo": "chacha20-poly1305@openssh.com",
+          "semaforo": "verde",
+          "motivo": "chacha20-poly1305@openssh.com: 256 bits, AEAD o CTR",
+          "recomendacion": "usar por defecto",
+          "ranking": "aes256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · cifrado",
+          "algoritmo": "aes256-gcm@openssh.com",
+          "semaforo": "verde",
+          "motivo": "aes256-gcm@openssh.com: 256 bits, AEAD o CTR",
+          "recomendacion": "usar por defecto",
+          "ranking": "aes256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "categoria": "SSH · MAC",
+          "algoritmo": "hmac-sha2-512-etm@openssh.com",
+          "semaforo": "verde",
+          "motivo": "hmac-sha2-512-etm@openssh.com: SHA-2 o UMAC-128",
+          "recomendacion": "sin cambios",
+          "ranking": "sha256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/ssh_host_ed25519_key",
+          "categoria": "fichero · clave privada",
+          "algoritmo": "OpenSSH",
+          "semaforo": "verde",
+          "motivo": "clave privada OpenSSH: inventariada (contenido no leído)",
+          "recomendacion": "sin cambios",
+          "ranking": null,
+          "detalle": {
+            "permisos": "600"
+          }
+        },
+        {
+          "objetivo": "claves/ssh_host_ed25519_key.pub",
+          "categoria": "fichero · clave pública",
+          "algoritmo": "Ed25519",
+          "semaforo": "ambar",
+          "motivo": "Ed25519: firma clásica de curva (Shor)",
+          "recomendacion": "aún no hay firma PQC en OpenSSH/WebPKI: vigilar y migrar en cuanto la haya",
+          "ranking": null,
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/tls_cert.pem",
+          "categoria": "fichero · certificado",
+          "algoritmo": "P-384",
+          "semaforo": "ambar",
+          "motivo": "P-384: puente recomendado (ataque cuántico: Shor)",
+          "recomendacion": "puente clásico (NSA, CERT-In)",
+          "ranking": "p384",
+          "detalle": {
+            "tipo": "P-384",
+            "bits": 384,
+            "firma": "ecdsa-with-SHA384",
+            "sujeto": "CN=laboratorio-despues.cryptoserac.local",
+            "emisor": "CN=laboratorio-despues.cryptoserac.local",
+            "caduca": "2027-03-08",
+            "autofirmado": true
+          }
+        },
+        {
+          "objetivo": "claves/tls_cert.pem",
+          "categoria": "fichero · firma del certificado",
+          "algoritmo": "ecdsa-with-SHA384",
+          "semaforo": "verde",
+          "motivo": "ecdsa-with-SHA384: hash de la firma correcto",
+          "recomendacion": "sin cambios",
+          "ranking": "sha256",
+          "detalle": {}
+        },
+        {
+          "objetivo": "claves/tls_clave.pem",
+          "categoria": "fichero · clave privada",
+          "algoritmo": "PKCS#8",
+          "semaforo": "verde",
+          "motivo": "clave privada PKCS#8: inventariada (contenido no leído)",
+          "recomendacion": "sin cambios",
+          "ranking": null,
+          "detalle": {
+            "permisos": "600"
+          }
+        }
+      ],
+      "objetivos": [
+        {
+          "objetivo": "laboratorio · TLS",
+          "tipo": "tls",
+          "host": "127.0.0.1",
+          "puerto": 18443,
+          "responde": true,
+          "versiones": {
+            "TLSv1": false,
+            "TLSv1.1": false,
+            "TLSv1.2": false,
+            "TLSv1.3": true
+          },
+          "grupos": {
+            "X25519MLKEM768": true,
+            "SecP256r1MLKEM768": false,
+            "SecP384r1MLKEM1024": true,
+            "x25519": false,
+            "secp256r1": false,
+            "secp384r1": false,
+            "secp521r1": false
+          },
+          "dh_finito": [],
+          "suites": {
+            "TLS_AES_256_GCM_SHA384": "TLSv1.3"
+          },
+          "por_defecto": {
+            "version": "TLSv1.3",
+            "suite": "TLS_AES_256_GCM_SHA384",
+            "grupo": "X25519MLKEM768"
+          },
+          "certificado": {
+            "tipo": "P-384",
+            "bits": 384,
+            "firma": "ecdsa-with-SHA384",
+            "sujeto": "CN=laboratorio-despues.cryptoserac.local",
+            "emisor": "CN=laboratorio-despues.cryptoserac.local",
+            "caduca": "2027-03-08",
+            "autofirmado": true
+          }
+        },
+        {
+          "objetivo": "laboratorio · SSH",
+          "tipo": "ssh",
+          "host": "127.0.0.1",
+          "puerto": 22299,
+          "responde": true,
+          "banner": "SSH-2.0-OpenSSH_10.2",
+          "listas": {
+            "kex": [
+              "mlkem768x25519-sha256",
+              "mlkem1024nistp384-sha384",
+              "ext-info-s",
+              "kex-strict-s-v00@openssh.com"
+            ],
+            "claves_host": [
+              "ssh-ed25519"
+            ],
+            "cifrados_c2s": [
+              "chacha20-poly1305@openssh.com",
+              "aes256-gcm@openssh.com"
+            ],
+            "cifrados_s2c": [
+              "chacha20-poly1305@openssh.com",
+              "aes256-gcm@openssh.com"
+            ],
+            "macs_c2s": [
+              "hmac-sha2-512-etm@openssh.com"
+            ],
+            "macs_s2c": [
+              "hmac-sha2-512-etm@openssh.com"
+            ],
+            "compresion_c2s": [
+              "none",
+              "zlib@openssh.com"
+            ],
+            "compresion_s2c": [
+              "none",
+              "zlib@openssh.com"
+            ],
+            "idiomas_c2s": [],
+            "idiomas_s2c": []
+          },
+          "claves_host": [
+            {
+              "tipo": "Ed25519",
+              "bits": 256,
+              "ssh": "ssh-ed25519"
+            }
+          ]
+        },
+        {
+          "objetivo": "ficheros",
+          "tipo": "ficheros",
+          "rutas": [
+            "demo/tmp/laboratorio/claves"
+          ],
+          "ficheros_vistos": 4,
+          "responde": true
+        }
+      ]
+    }
+  },
+  "mejora": {
+    "rojos": [
+      10,
+      0
+    ],
+    "pct_vulnerable": [
+      74.2,
+      27.8
+    ]
+  }
+}

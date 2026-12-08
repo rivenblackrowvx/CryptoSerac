@@ -1,0 +1,10 @@
+[OK] Tests (pytest)                     710 passed in 188.41s (0:03:08)
+[OK] Lint (ruff)                        All checks passed!
+[OK] Almacenamiento                     0,91 GB de 20 GB (límite de seguridad: 18 GB)
+[OK] Sin secretos ni datos personales   297 ficheros revisados (44,2 MB)
+[OK] .gitignore protege lo local        entorno, .env, herramientas y estado de la CPU fuera
+[OK] Licencia MIT                       © 2026 rivenblackrowvx
+[OK] README con advertencias            aviso educativo + metáfora del serac
+[OK] Documentación (fases + guías)      docs (estilo v2 o plantilla v1) · conceptos · linkedin
+[OK] Vídeos                             11 clips · final_demo.mp4 112,2 s · GIF · miniatura
+[OK] Dashboard estático                 web/index.html listo para GitHub Pages

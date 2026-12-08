@@ -1,0 +1,50 @@
+{
+  "colores": {
+    "noche": {
+      "hex": "#07131F",
+      "uso": "fondo"
+    },
+    "abismo": {
+      "hex": "#0B1F2E",
+      "uso": "paneles"
+    },
+    "grieta": {
+      "hex": "#12344F",
+      "uso": "bordes"
+    },
+    "profundo": {
+      "hex": "#1F6F9F",
+      "uso": "hielo en sombra"
+    },
+    "hielo": {
+      "hex": "#5FB4E0",
+      "uso": "acento"
+    },
+    "escarcha": {
+      "hex": "#A8DDF5",
+      "uso": "texto secundario"
+    },
+    "nieve": {
+      "hex": "#E8F7FF",
+      "uso": "texto"
+    },
+    "ok": {
+      "hex": "#4ADE9B",
+      "uso": "seguro"
+    },
+    "aviso": {
+      "hex": "#FFC857",
+      "uso": "vigilar"
+    },
+    "peligro": {
+      "hex": "#FF6B6B",
+      "uso": "roto / vulnerable"
+    }
+  },
+  "series": [
+    "#3E9BD3",
+    "#E2733F",
+    "#D9579A"
+  ],
+  "rejilla": "#1A3448"
+}

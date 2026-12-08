@@ -1,0 +1,1568 @@
+{
+  "modo": "completo",
+  "python": "3.14.10",
+  "intercambio": {
+    "param": "ML-KEM-768",
+    "ek_bytes": 1184,
+    "dk_bytes": 2400,
+    "c_bytes": 1088,
+    "ek_hex": "6aa809b5269906c0257ae89868963532304a826c",
+    "dk_hex": "b7c8007e83729023223d445e6c966ef6f58d2e2a",
+    "c_hex": "6593ef1247794d8d5ed7d1ef4621fc1f9a00776a",
+    "k_bob": "dc48528254e4026c7f432a7dec375657f90beeb09cf19ebc59c023c4eb7ba6b0",
+    "k_alice": "dc48528254e4026c7f432a7dec375657f90beeb09cf19ebc59c023c4eb7ba6b0",
+    "iguales": true,
+    "t_keygen_ms": 5.346862000806141,
+    "t_encaps_ms": 6.586763000086648,
+    "t_decaps_ms": 7.945694998852559
+  },
+  "rechazo": {
+    "k_mallory": "880e4e6f35232691c516f8fd97d3caa90eb947d6f66b637c69707c2ed04f7026",
+    "ok": true
+  },
+  "tamanos": [
+    {
+      "nombre": "RSA-2048",
+      "seguridad": "112 bits",
+      "publica": 256,
+      "privada": 1216,
+      "cifrado": 256,
+      "cuantico": false
+    },
+    {
+      "nombre": "RSA-3072",
+      "seguridad": "128 bits",
+      "publica": 384,
+      "privada": 1793,
+      "cifrado": 384,
+      "cuantico": false
+    },
+    {
+      "nombre": "X25519",
+      "seguridad": "128 bits",
+      "cuantico": false,
+      "publica": 32,
+      "privada": 32,
+      "cifrado": 32
+    },
+    {
+      "nombre": "ECDH P-256",
+      "seguridad": "128 bits",
+      "cuantico": false,
+      "publica": 65,
+      "privada": 32,
+      "cifrado": 65
+    },
+    {
+      "nombre": "ECDH P-384",
+      "seguridad": "192 bits",
+      "cuantico": false,
+      "publica": 97,
+      "privada": 48,
+      "cifrado": 97
+    },
+    {
+      "nombre": "ML-KEM-512",
+      "seguridad": "≈ AES-128",
+      "cuantico": true,
+      "publica": 800,
+      "privada": 1632,
+      "cifrado": 768
+    },
+    {
+      "nombre": "ML-KEM-768",
+      "seguridad": "≈ AES-192",
+      "cuantico": true,
+      "publica": 1184,
+      "privada": 2400,
+      "cifrado": 1088
+    },
+    {
+      "nombre": "ML-KEM-1024",
+      "seguridad": "≈ AES-256",
+      "cuantico": true,
+      "publica": 1568,
+      "privada": 3168,
+      "cifrado": 1568
+    }
+  ],
+  "acvp": {
+    "disponibles": true,
+    "segundos": 1.1404771039997286,
+    "resumen": {
+      "keyGen": {
+        "ok": 75,
+        "total": 75
+      },
+      "encapsulation": {
+        "ok": 75,
+        "total": 75
+      },
+      "decapsulation": {
+        "ok": 30,
+        "total": 30
+      },
+      "decapsulationKeyCheck": {
+        "ok": 30,
+        "total": 30
+      },
+      "encapsulationKeyCheck": {
+        "ok": 30,
+        "total": 30
+      }
+    },
+    "casos": [
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 1,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 2,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 3,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 4,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 5,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 6,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 7,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 8,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 9,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 10,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 11,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 12,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 13,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 14,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 15,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 16,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 17,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 18,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 19,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 20,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 21,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 22,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 23,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 24,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-512",
+        "id": 25,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 26,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 27,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 28,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 29,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 30,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 31,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 32,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 33,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 34,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 35,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 36,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 37,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 38,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 39,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 40,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 41,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 42,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 43,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 44,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 45,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 46,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 47,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 48,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 49,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-768",
+        "id": 50,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 51,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 52,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 53,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 54,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 55,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 56,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 57,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 58,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 59,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 60,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 61,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 62,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 63,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 64,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 65,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 66,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 67,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 68,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 69,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 70,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 71,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 72,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 73,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 74,
+        "ok": true
+      },
+      {
+        "f": "keyGen",
+        "p": "ML-KEM-1024",
+        "id": 75,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 1,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 2,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 3,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 4,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 5,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 6,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 7,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 8,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 9,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 10,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 11,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 12,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 13,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 14,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 15,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 16,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 17,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 18,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 19,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 20,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 21,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 22,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 23,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 24,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-512",
+        "id": 25,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 26,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 27,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 28,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 29,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 30,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 31,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 32,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 33,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 34,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 35,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 36,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 37,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 38,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 39,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 40,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 41,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 42,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 43,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 44,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 45,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 46,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 47,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 48,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 49,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-768",
+        "id": 50,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 51,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 52,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 53,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 54,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 55,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 56,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 57,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 58,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 59,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 60,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 61,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 62,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 63,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 64,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 65,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 66,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 67,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 68,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 69,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 70,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 71,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 72,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 73,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 74,
+        "ok": true
+      },
+      {
+        "f": "encapsulation",
+        "p": "ML-KEM-1024",
+        "id": 75,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 76,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 77,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 78,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 79,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 80,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 81,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 82,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 83,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 84,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-512",
+        "id": 85,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 86,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 87,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 88,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 89,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 90,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 91,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 92,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 93,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 94,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-768",
+        "id": 95,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 96,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 97,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 98,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 99,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 100,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 101,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 102,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 103,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 104,
+        "ok": true
+      },
+      {
+        "f": "decapsulation",
+        "p": "ML-KEM-1024",
+        "id": 105,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 106,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 107,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 108,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 109,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 110,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 111,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 112,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 113,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 114,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 115,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 116,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 117,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 118,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 119,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 120,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 121,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 122,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 123,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 124,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-512",
+        "id": 125,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 126,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 127,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 128,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 129,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 130,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 131,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 132,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 133,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 134,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 135,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 136,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 137,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 138,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 139,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 140,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 141,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 142,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 143,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 144,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-768",
+        "id": 145,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 146,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 147,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 148,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 149,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 150,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 151,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 152,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 153,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 154,
+        "ok": true
+      },
+      {
+        "f": "decapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 155,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 156,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 157,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 158,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 159,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 160,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 161,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 162,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 163,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 164,
+        "ok": true
+      },
+      {
+        "f": "encapsulationKeyCheck",
+        "p": "ML-KEM-1024",
+        "id": 165,
+        "ok": true
+      }
+    ]
+  },
+  "kyber_py": {
+    "casos": 60,
+    "iguales": 60
+  },
+  "fuzzing": {
+    "param": "ML-KEM-768",
+    "casos": 300,
+    "rechazos_implicitos": 300,
+    "excepciones": 0,
+    "segundos": 2.393868047000069
+  }
+}
